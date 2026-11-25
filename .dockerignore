@@ -1,0 +1,9 @@
+.git
+**/__pycache__
+**/*.pyc
+.venv
+venv
+docs
+evidencias
+data/raw
+data/processed/*.csv

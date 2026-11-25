@@ -1,0 +1,82 @@
+{
+  "trained_at": "2026-11-25T12:41:47+00:00",
+  "target": "audience",
+  "classes": [
+    "Ninos",
+    "Adolescentes",
+    "Adultos"
+  ],
+  "n_train": 6157,
+  "n_test": 1540,
+  "best_model": "logistic_regression",
+  "comparison": {
+    "logistic_regression": {
+      "accuracy": 0.6727,
+      "f1_macro": 0.7039,
+      "f1_weighted": 0.6721,
+      "train_seconds": 3.69
+    },
+    "random_forest": {
+      "accuracy": 0.674,
+      "f1_macro": 0.6945,
+      "f1_weighted": 0.6735,
+      "train_seconds": 1.37
+    }
+  },
+  "best_metrics": {
+    "accuracy": 0.6727,
+    "f1_macro": 0.7039,
+    "f1_weighted": 0.6721,
+    "train_seconds": 3.69
+  },
+  "classification_report": {
+    "Ninos": {
+      "precision": 0.7738095238095238,
+      "recall": 0.8227848101265823,
+      "f1-score": 0.7975460122699386,
+      "support": 158.0
+    },
+    "Adolescentes": {
+      "precision": 0.6329305135951662,
+      "recall": 0.6216617210682492,
+      "f1-score": 0.6272455089820359,
+      "support": 674.0
+    },
+    "Adultos": {
+      "precision": 0.6859154929577465,
+      "recall": 0.6878531073446328,
+      "f1-score": 0.68688293370945,
+      "support": 708.0
+    },
+    "accuracy": 0.6727272727272727,
+    "macro avg": {
+      "precision": 0.6975518434541454,
+      "recall": 0.7107665461798215,
+      "f1-score": 0.7038914849871415,
+      "support": 1540.0
+    },
+    "weighted avg": {
+      "precision": 0.6717436622981371,
+      "recall": 0.6727272727272727,
+      "f1-score": 0.6721356234148268,
+      "support": 1540.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      130,
+      24,
+      4
+    ],
+    [
+      36,
+      419,
+      219
+    ],
+    [
+      2,
+      219,
+      487
+    ]
+  ]
+}

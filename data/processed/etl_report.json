@@ -1,0 +1,10 @@
+{
+  "engine": "pandas",
+  "rows_in": 7787,
+  "rows_out": 7786,
+  "columns_out": 24,
+  "elapsed_seconds": 0.366,
+  "parquet_kb": 1778.3,
+  "csv_kb": 3623.9,
+  "compression_ratio": 2.04
+}

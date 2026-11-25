@@ -1,0 +1,27 @@
+# Despliegue base: API (FastAPI + modelo ML) y Dashboard (Nginx)
+# Uso:  docker compose up --build   ->  http://localhost:8080
+#
+# Persona 2 agregara aqui los servicios de Big Data (Spark, HDFS, Hive)
+# Persona 3 agregara Airflow (o usara docker-compose.airflow.yml)
+services:
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    image: streaming-analytics-api:1.0
+    container_name: sa-api
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    image: streaming-analytics-frontend:1.0
+    container_name: sa-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+    restart: unless-stopped

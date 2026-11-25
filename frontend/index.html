@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Streaming Analytics</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="vendor/chart.umd.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>Streaming<span>Analytics</span></h1>
+    <nav>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#catalogo">Catalogo</a>
+      <a href="#prediccion">Prediccion ML</a>
+    </nav>
+    <span id="api-status" class="status">Conectando…</span>
+  </header>
+
+  <main>
+    <!-- KPIs -->
+    <section id="dashboard">
+      <div class="kpis" id="kpis"></div>
+
+      <div class="grid">
+        <div class="card wide"><h3>Titulos agregados por anio</h3><canvas id="chart-year"></canvas></div>
+        <div class="card"><h3>Peliculas vs Series</h3><canvas id="chart-type"></canvas></div>
+        <div class="card"><h3>Grupo de audiencia</h3><canvas id="chart-audience"></canvas></div>
+        <div class="card half"><h3>Top 10 generos</h3><div class="chart-box"><canvas id="chart-genres"></canvas></div></div>
+        <div class="card half"><h3>Top 10 paises</h3><div class="chart-box"><canvas id="chart-countries"></canvas></div></div>
+      </div>
+    </section>
+
+    <!-- Catalogo -->
+    <section id="catalogo" class="card">
+      <h2>Catalogo</h2>
+      <form id="search-form" class="filters">
+        <input id="q" type="search" placeholder="Buscar titulo, director o actor…" />
+        <select id="f-type">
+          <option value="">Todos</option>
+          <option value="Movie">Peliculas</option>
+          <option value="TV Show">Series</option>
+        </select>
+        <input id="f-genre" type="text" placeholder="Genero (ej. Dramas)" />
+        <button type="submit">Buscar</button>
+      </form>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Titulo</th><th>Tipo</th><th>Anio</th><th>Pais</th><th>Rating</th><th>Audiencia</th><th>Generos</th></tr></thead>
+          <tbody id="titles-body"></tbody>
+        </table>
+      </div>
+      <div class="pager">
+        <button id="prev" type="button">&laquo; Anterior</button>
+        <span id="page-info"></span>
+        <button id="next" type="button">Siguiente &raquo;</button>
+      </div>
+    </section>
+
+    <!-- Prediccion -->
+    <section id="prediccion" class="grid">
+      <div class="card">
+        <h2>Prediccion de audiencia</h2>
+        <p class="muted">El modelo clasifica un contenido en <b>Ninos</b>, <b>Adolescentes</b> o <b>Adultos</b>.</p>
+        <form id="predict-form" class="form">
+          <label>Descripcion (ingles)
+            <textarea id="p-desc" rows="4" required>A group of friends go on a magical adventure to save their forest from an evil wizard.</textarea>
+          </label>
+          <label>Generos
+            <input id="p-genres" value="Children &amp; Family Movies, Comedies" required />
+          </label>
+          <div class="row">
+            <label>Tipo
+              <select id="p-type"><option>Movie</option><option>TV Show</option></select>
+            </label>
+            <label>Anio estreno <input id="p-year" type="number" value="2020" min="1900" max="2030" /></label>
+            <label>Duracion <input id="p-dur" type="number" value="90" min="1" /></label>
+          </div>
+          <button type="submit">Predecir</button>
+        </form>
+        <div id="predict-result" class="result hidden"></div>
+      </div>
+      <div class="card">
+        <h2>Metricas del modelo</h2>
+        <div id="model-metrics" class="muted">Cargando…</div>
+        <canvas id="chart-proba"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <footer>Proyecto Integrador - Tecnologias Emergentes I - Univalle</footer>
+  <script src="app.js"></script>
+</body>
+</html>
