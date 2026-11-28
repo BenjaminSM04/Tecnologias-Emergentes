@@ -38,11 +38,11 @@ Instrucciones detalladas: [`spark/README.md`](../spark/README.md) y [`hadoop/REA
 
 Instrucciones detalladas: [`k8s/README.md`](../k8s/README.md) y [`airflow/README.md`](../airflow/README.md)
 
-1. [ ] Manifiestos en `k8s/`: namespace, deployments y services (NodePort) de API y frontend.
-2. [ ] Desplegar en **Minikube** y verificar el dashboard.
-3. [ ] Completar el DAG `airflow/dags/streaming_pipeline_dag.py` (ETL → entrenamiento → validación).
-4. [ ] Levantar Airflow con Docker y ejecutar el DAG.
-5. [ ] Agregar registro de experimentos con **MLflow** en `src/ml/train.py` (MLOps).
+1. [x] Manifiestos en `k8s/`: namespace, deployments y services (NodePort) de API y frontend.
+2. [x] Desplegar en **Minikube** y verificar el dashboard.
+3. [x] Completar el DAG `airflow/dags/streaming_pipeline_dag.py` (ETL → entrenamiento → validación).
+4. [x] Levantar Airflow con Docker y ejecutar el DAG.
+5. [x] Agregar registro de experimentos con **MLflow** en `src/ml/train.py` (MLOps).
 6. [ ] Capturas en `evidencias/` (pods, servicios, DAG en verde, MLflow UI).
 
 ## Todos — Documento y defensa
