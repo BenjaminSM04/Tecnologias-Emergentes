@@ -9,3 +9,4 @@ mlruns/
 airflow/logs/
 *.log
 .DS_Store
+data/processed/spark/

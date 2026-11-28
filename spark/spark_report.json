@@ -1,0 +1,19 @@
+{
+  "engine": "pyspark",
+  "spark_version": "3.5.10",
+  "python_version": "3.12.16",
+  "master": "local[2]",
+  "shuffle_partitions": 4,
+  "rows_in": 7787,
+  "rows_out": 7786,
+  "columns_out": 24,
+  "elapsed_seconds": 5.902522,
+  "spark_startup_seconds": 1.01258,
+  "comparison": {
+    "scope": "Una ejecución por motor: lectura CSV, transformación y escritura Parquet Snappy. Excluye inicio de Spark, validación y exportación CSV.",
+    "pandas_version": "3.0.5",
+    "pandas_seconds": 0.290418,
+    "spark_over_pandas": 20.32,
+    "parquet_values_match": true
+  }
+}
