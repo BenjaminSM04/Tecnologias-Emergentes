@@ -1,0 +1,16 @@
+@startuml 01_contexto
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title Diagrama de Contexto (C4 nivel 1) - Sistema de Analitica de Streaming
+
+Person(admin, "Administrador de catalogo", "Consulta el catalogo y estima la audiencia de nuevos titulos")
+Person(analyst, "Analista de datos", "Explora metricas del catalogo y monitorea el pipeline y los modelos")
+
+System(sys, "Sistema de Analitica de Streaming", "Procesa el catalogo, entrena un modelo de clasificacion de audiencia y expone un dashboard y una API REST")
+
+System_Ext(dataset, "Dataset del catalogo", "netflix_titles.csv (Kaggle), mas de 8000 titulos")
+
+Rel(admin, sys, "Consulta estadisticas y predice audiencia", "HTTPS / navegador")
+Rel(analyst, sys, "Analiza KPIs, ejecuta el pipeline y compara experimentos", "HTTPS / navegador")
+Rel(sys, dataset, "Ingesta el catalogo", "CSV")
+@enduml
