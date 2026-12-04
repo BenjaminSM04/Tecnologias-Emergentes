@@ -10,3 +10,7 @@
 | [`hdfs_catalogo.png`](hdfs_catalogo.png) | Explorador de HDFS con los fragmentos Parquet de Spark | 2 |
 | [`hive_consultas_1_3.png`](hive_consultas_1_3.png) | Resultados de Beeline por tipo, país y año | 2 |
 | [`hive_consultas_4_5.png`](hive_consultas_4_5.png) | Resultados de Beeline por audiencia y género | 2 |
+| [`k8s_pods_svc.png`](k8s_pods_svc.png) | `kubectl get pods,svc -n streaming`: 2 réplicas de la API y el frontend en Running, Services NodePort 30800/30080 | 3 |
+| [`k8s_dashboard.png`](k8s_dashboard.png) | Dashboard servido desde el clúster Minikube (`port-forward svc/frontend`) | 3 |
+| [`airflow_dag_exito.png`](airflow_dag_exito.png) | DAG `streaming_catalog_pipeline` en Airflow: las 5 tareas en verde, 0 tareas y 0 runs fallidos | 3 |
+| [`mlflow_experimentos.png`](mlflow_experimentos.png) | Experimento `streaming-audience` en MLflow: runs de `random_forest` y `logistic_regression` con `accuracy`, `f1_macro`, `f1_weighted` | 3 |
