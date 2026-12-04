@@ -1,0 +1,68 @@
+name: streaming-big-data
+
+x-hdfs-env: &hdfs-env
+  CORE_CONF_fs_defaultFS: hdfs://namenode:8020
+  HDFS_CONF_dfs_replication: "1"
+  HDFS_CONF_dfs_webhdfs_enabled: "true"
+  HDFS_CONF_dfs_permissions_enabled: "false"
+  HDFS_CONF_dfs_namenode_datanode_registration_ip___hostname___check: "false"
+
+x-hive-env: &hive-env
+  <<: *hdfs-env
+  HIVE_SITE_CONF_hive_metastore_uris: thrift://hive-metastore:9083
+  HIVE_SITE_CONF_javax_jdo_option_ConnectionURL: jdbc:postgresql://hive-metastore-postgresql/metastore
+  HIVE_SITE_CONF_javax_jdo_option_ConnectionDriverName: org.postgresql.Driver
+  HIVE_SITE_CONF_javax_jdo_option_ConnectionUserName: hive
+  HIVE_SITE_CONF_javax_jdo_option_ConnectionPassword: hive
+  HIVE_SITE_CONF_datanucleus_autoCreateSchema: "false"
+
+services:
+  namenode:
+    image: bde2020/hadoop-namenode:2.0.0-hadoop2.7.4-java8
+    environment:
+      <<: *hdfs-env
+      CLUSTER_NAME: streaming
+    ports:
+      - "127.0.0.1:9870:50070"
+    volumes:
+      - namenode:/hadoop/dfs/name
+
+  datanode:
+    image: bde2020/hadoop-datanode:2.0.0-hadoop2.7.4-java8
+    environment:
+      <<: *hdfs-env
+      SERVICE_PRECONDITION: "namenode:50070"
+    depends_on:
+      - namenode
+    volumes:
+      - datanode:/hadoop/dfs/data
+
+  hive-metastore-postgresql:
+    image: bde2020/hive-metastore-postgresql:2.3.0
+    volumes:
+      - metastore:/var/lib/postgresql/data
+
+  hive-metastore:
+    image: bde2020/hive:2.3.2-postgresql-metastore
+    command: /opt/hive/bin/hive --service metastore
+    environment:
+      <<: *hive-env
+      SERVICE_PRECONDITION: "namenode:50070 datanode:50075 hive-metastore-postgresql:5432"
+    depends_on:
+      - datanode
+      - hive-metastore-postgresql
+
+  hive-server:
+    image: bde2020/hive:2.3.2-postgresql-metastore
+    environment:
+      <<: *hive-env
+      SERVICE_PRECONDITION: "hive-metastore:9083"
+    depends_on:
+      - hive-metastore
+    ports:
+      - "127.0.0.1:10000:10000"
+
+volumes:
+  namenode:
+  datanode:
+  metastore:
