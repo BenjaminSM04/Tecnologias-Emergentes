@@ -1,0 +1,32 @@
+@startuml 03_componentes_api
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Diagrama de Componentes (C4 nivel 3) - API de analitica (FastAPI)
+
+Container(frontend, "Dashboard", "Nginx + Chart.js", "Consume la API via /api")
+ContainerDb(parquet, "Dataset procesado", "Parquet")
+ContainerDb(model, "Modelo entrenado", "joblib + metrics.json")
+
+Container_Boundary(api, "API de analitica") {
+  Component(health, "Salud", "GET /health", "Estado del servicio, del dataset y del modelo (readiness/liveness probe)")
+  Component(stats, "Estadisticas", "GET /api/stats/*", "summary, by-year, top-genres, top-countries, ratings")
+  Component(catalog, "Catalogo", "GET /api/titles", "Busqueda, filtros y paginacion de titulos")
+  Component(predict, "Prediccion", "POST /api/predict", "Clasifica la audiencia: Ninos / Adolescentes / Adultos")
+  Component(metrics, "Metricas del modelo", "GET /api/model/metrics", "Comparacion de modelos y reporte de clasificacion")
+  Component(dataacc, "Acceso a datos", "get_data()", "Carga el Parquet con Pandas")
+  Component(modelacc, "Acceso al modelo", "get_model()", "Carga el pipeline scikit-learn con joblib")
+}
+
+Rel(frontend, stats, "HTTP/JSON")
+Rel(frontend, catalog, "HTTP/JSON")
+Rel(frontend, predict, "HTTP/JSON")
+Rel(frontend, metrics, "HTTP/JSON")
+Rel(stats, dataacc, "Usa")
+Rel(catalog, dataacc, "Usa")
+Rel(predict, modelacc, "Usa")
+Rel(health, dataacc, "Verifica")
+Rel(health, modelacc, "Verifica")
+Rel(dataacc, parquet, "Lee")
+Rel(modelacc, model, "Carga")
+Rel(metrics, model, "Lee metrics.json")
+@enduml

@@ -9,3 +9,7 @@ mlruns/
 airflow/logs/
 *.log
 .DS_Store
+airflow/config/
+airflow/plugins/
+mlflow.db
+mlartifacts/

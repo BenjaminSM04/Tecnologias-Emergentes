@@ -1,0 +1,35 @@
+@startuml 04_componentes_pipeline
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Diagrama de Componentes (C4 nivel 3) - Pipeline de datos y ML
+
+ContainerDb(raw, "Dataset crudo", "CSV", "data/raw/netflix_titles.csv")
+ContainerDb(parquet, "Dataset procesado", "Parquet + CSV", "data/processed/")
+ContainerDb(model, "Modelo entrenado", "joblib + metrics.json", "models/")
+Container(mlflow, "MLflow", "Tracking server", "Experimento streaming-audience")
+
+Container_Boundary(dag, "DAG streaming_catalog_pipeline (Airflow)") {
+  Component(check, "check_raw_data", "PythonOperator", "Verifica que exista el dataset crudo")
+  Component(extract, "extract()", "etl_pandas.py", "Lee el CSV")
+  Component(transform, "transform()", "etl_pandas.py", "Duplicados, nulos, fechas, duracion, generos, audiencia")
+  Component(load, "load()", "etl_pandas.py", "Escribe Parquet (snappy) y CSV + etl_report.json")
+  Component(eda, "eda", "eda.py", "Graficos y reporte exploratorio")
+  Component(train, "train_model", "train.py", "TF-IDF + OneHot + Scaler; LogReg vs RandomForest")
+  Component(validate, "validate_model", "PythonOperator", "Quality gate: F1-macro >= 0.60")
+}
+
+Rel(check, extract, "1. luego", "dependencia DAG")
+Rel(load, eda, "2. luego", "dependencia DAG")
+Rel(eda, train, "3. luego", "dependencia DAG")
+Rel(train, validate, "4. luego", "dependencia DAG")
+Rel(check, raw, "Verifica")
+Rel(extract, raw, "Lee")
+Rel(extract, transform, "DataFrame")
+Rel(transform, load, "DataFrame limpio")
+Rel(load, parquet, "Escribe")
+Rel(eda, parquet, "Lee")
+Rel(train, parquet, "Lee")
+Rel(train, model, "Escribe el mejor modelo")
+Rel(train, mlflow, "log_params / log_metrics / log_model")
+Rel(validate, model, "Lee metrics.json")
+@enduml

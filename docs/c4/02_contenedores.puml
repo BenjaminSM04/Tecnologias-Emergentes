@@ -1,0 +1,39 @@
+@startuml 02_contenedores
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Diagrama de Contenedores (C4 nivel 2) - Sistema de Analitica de Streaming
+
+Person(user, "Administrador / Analista", "Usuario del dashboard")
+System_Ext(dataset, "Dataset del catalogo", "netflix_titles.csv")
+
+System_Boundary(sys, "Sistema de Analitica de Streaming") {
+  Boundary(k8s, "Cluster Kubernetes (Minikube) - namespace streaming") {
+    Container(frontend, "Dashboard", "Nginx + HTML/JS + Chart.js", "KPIs, graficos y formulario de prediccion. Proxy de /api hacia la API. NodePort 30080")
+    Container(api, "API de analitica", "Python, FastAPI, Uvicorn", "Estadisticas, catalogo y prediccion de audiencia. 2 replicas, NodePort 30800")
+  }
+  Boundary(pipeline, "Pipeline de datos y ML") {
+    Container(airflow, "Orquestador", "Apache Airflow 3.4", "DAG diario: check_raw_data -> etl_pandas -> eda -> train_model -> validate_model")
+    Container(etl, "ETL Pandas", "Python, Pandas", "Extrae, limpia y transforma el catalogo")
+    Container(spark, "ETL Spark", "PySpark", "Version distribuida del ETL (Persona 2)")
+    Container(train, "Entrenamiento", "Python, scikit-learn", "Compara Logistic Regression y Random Forest y guarda el mejor por F1-macro")
+    Container(mlflow, "Tracking de experimentos", "MLflow 3.18", "Registra parametros, metricas y modelos de cada run")
+  }
+  ContainerDb(parquet, "Dataset procesado", "Parquet (snappy) + CSV", "catalog_clean.parquet")
+  ContainerDb(model, "Modelo entrenado", "joblib + metrics.json", "audience_model.joblib")
+  ContainerDb(hdfs, "Almacenamiento distribuido", "HDFS + Hive", "Tabla externa sobre el Parquet (Persona 2)")
+}
+
+Rel(user, frontend, "Usa", "HTTP")
+Rel(frontend, api, "Llama", "HTTP/JSON")
+Rel(api, parquet, "Lee")
+Rel(api, model, "Carga")
+Rel(airflow, etl, "Ejecuta")
+Rel(airflow, train, "Ejecuta y valida (F1-macro >= 0.60)")
+Rel(etl, dataset, "Lee", "CSV")
+Rel(etl, parquet, "Escribe")
+Rel(spark, dataset, "Lee", "CSV")
+Rel(spark, hdfs, "Escribe", "Parquet")
+Rel(train, parquet, "Lee")
+Rel(train, model, "Escribe")
+Rel(train, mlflow, "Registra runs", "HTTP")
+@enduml

@@ -13,6 +13,7 @@ Uso:
 from __future__ import annotations
 
 import json
+import os
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -28,6 +29,12 @@ from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
+try:  # MLOps: experiment tracking is optional so the script also runs without MLflow
+    import mlflow
+    import mlflow.sklearn
+except ImportError:  # pragma: no cover - depends on the environment
+    mlflow = None
+
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data" / "processed" / "catalog_clean.parquet"
 MODELS = ROOT / "models"
@@ -36,6 +43,34 @@ TARGET = "audience"
 CLASSES = ["Ninos", "Adolescentes", "Adultos"]
 TEXT_COLS = ["description", "listed_in"]
 FEATURES = ["description", "listed_in", "type", "release_year", "duration_value"]
+MLFLOW_EXPERIMENT = os.getenv("MLFLOW_EXPERIMENT_NAME", "streaming-audience")
+SKOPS_TRUSTED_TYPES = ["sklearn.tree._tree.Tree"]
+
+
+def setup_mlflow() -> bool:
+    """Enable MLflow tracking when the library is installed.
+
+    The tracking server is taken from MLFLOW_TRACKING_URI (e.g. http://mlflow:5000 inside
+    the Airflow stack); without it MLflow stores runs locally in the working directory.
+    """
+    if mlflow is None:
+        print("[MLflow] not installed -> experiment tracking skipped (pip install mlflow)")
+        return False
+    mlflow.set_experiment(MLFLOW_EXPERIMENT)
+    print(f"[MLflow] tracking URI: {mlflow.get_tracking_uri()} | experiment: {MLFLOW_EXPERIMENT}")
+    return True
+
+
+def log_run(name: str, pipe: Pipeline, clf, metrics: dict, n_train: int, n_test: int) -> None:
+    """Log one candidate model (params, metrics and the fitted pipeline) as an MLflow run."""
+    with mlflow.start_run(run_name=name):
+        mlflow.set_tags({"model_family": name, "target": TARGET})
+        mlflow.log_params({k: v for k, v in clf.get_params().items() if v is not None})
+        mlflow.log_params({"n_train": n_train, "n_test": n_test, "tfidf_max_features": 5000})
+        mlflow.log_metrics(metrics)
+        # MLflow >= 3.18 serializes with skops; the RandomForest node storage (Tree) must be trusted
+        # explicitly. Safe here: the model is produced by this same script, not loaded from outside.
+        mlflow.sklearn.log_model(pipe, name="model", skops_trusted_types=SKOPS_TRUSTED_TYPES)
 
 
 def build_text(df: pd.DataFrame) -> pd.Series:
@@ -73,6 +108,7 @@ def main() -> None:
         "random_forest": RandomForestClassifier(n_estimators=200, min_samples_leaf=2, class_weight="balanced",
                                                 n_jobs=-1, random_state=42),
     }
+    tracking = setup_mlflow()
     results, fitted = {}, {}
     for name, clf in candidates.items():
         pipe = Pipeline([("prep", make_preprocessor()), ("clf", clf)])
@@ -88,6 +124,8 @@ def main() -> None:
         }
         fitted[name] = (pipe, pred)
         print(f"[ML] {name}: {results[name]}")
+        if tracking:
+            log_run(name, pipe, clf, results[name], len(X_train), len(X_test))
 
     best = max(results, key=lambda k: results[k]["f1_macro"])
     pipe, pred = fitted[best]
