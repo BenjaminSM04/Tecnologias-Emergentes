@@ -13,3 +13,4 @@ airflow/config/
 airflow/plugins/
 mlflow.db
 mlartifacts/
+data/processed/spark/
