@@ -45,6 +45,18 @@ def split_list(column: str):
     return F.filter(trimmed, lambda item: item != "")
 
 
+def normalize(raw: DataFrame) -> DataFrame:
+    """Recorta espacios, convierte marcadores de nulos y numera los registros en orden de lectura."""
+    normalized = raw.select(
+        *(
+            F.when(~F.col(name).isin(*CSV_NULLS), F.regexp_replace(name, r"(?U)^\s+|\s+$", ""))
+            .alias(name)
+            for name in raw.columns
+        )
+    ).withColumn("release_year", F.col("release_year").cast("long"))
+    return normalized.withColumn("_input_row", F.monotonically_increasing_id())
+
+
 def transform(clean: DataFrame) -> DataFrame:
     # El lector multilinea conserva el orden de registros del archivo CSV.
     clean = first_by_input_order(clean, "show_id")
@@ -135,14 +147,7 @@ def run(args: argparse.Namespace) -> None:
         raw = extract(spark, input_path).persist(StorageLevel.MEMORY_AND_DISK)
         rows_in = raw.count()
         print(f"[EXTRACT] {rows_in} registros leídos", flush=True)
-        normalized = raw.select(
-            *(
-                F.when(~F.col(name).isin(*CSV_NULLS), F.regexp_replace(name, r"(?U)^\s+|\s+$", ""))
-                .alias(name)
-                for name in raw.columns
-            )
-        ).withColumn("release_year", F.col("release_year").cast("long"))
-        clean = transform(normalized.withColumn("_input_row", F.monotonically_increasing_id()))
+        clean = transform(normalize(raw))
         metrics = Observation("salida")
         clean.observe(metrics, F.count("*").alias("rows")).write.mode("overwrite").parquet(output.as_uri())
         elapsed = time.perf_counter() - started

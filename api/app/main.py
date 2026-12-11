@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import os
+from contextlib import asynccontextmanager
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
@@ -31,10 +32,23 @@ MODEL_PATH = Path(os.getenv("MODEL_PATH", ROOT / "models" / "audience_model.jobl
 METRICS_PATH = Path(os.getenv("METRICS_PATH", ROOT / "models" / "metrics.json"))
 FRONTEND_DIR = Path(os.getenv("FRONTEND_DIR", ROOT / "frontend"))
 
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    # Carga el dataset y el modelo una sola vez al iniciar el proceso. Si se cargaran en la primera
+    # peticion, varias peticiones simultaneas importarian scikit-learn a la vez desde distintos hilos
+    # (bloqueo de importacion detectado en las pruebas de carga) y la primera respuesta seria lenta.
+    if DATA_PATH.exists():
+        get_data()
+    if MODEL_PATH.exists():
+        get_model()
+    yield
+
+
 app = FastAPI(
     title="Streaming Analytics API",
     description="Analitica, ETL y prediccion de contenidos de un catalogo de streaming.",
     version="1.0.0",
+    lifespan=lifespan,
 )
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
@@ -63,7 +77,9 @@ def _counts(series: pd.Series, n: int | None = None) -> list[dict]:
 
 # ---------------------------------------------------------------- endpoints
 @app.get("/health", tags=["sistema"])
-def health():
+async def health():
+    # async: se responde en el bucle de eventos sin esperar turno en el pool de hilos que usan
+    # los endpoints pesados, para que las sondas de Kubernetes no fallen cuando la API está saturada.
     return {"status": "ok", "data": DATA_PATH.exists(), "model": MODEL_PATH.exists()}
 
 

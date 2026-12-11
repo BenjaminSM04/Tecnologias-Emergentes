@@ -1,0 +1,325 @@
+{
+  "generated_at": "2026-12-11T00:32:05+0000",
+  "environment": {
+    "python": "3.12.3",
+    "pandas": "3.0.5",
+    "pyspark": "3.5.10",
+    "cpu_logical": 4,
+    "ram_gb": 15.7,
+    "os": "Linux-6.18.44-fc-v1523-x86_64-with-glibc2.39"
+  },
+  "config": {
+    "factors": [
+      1,
+      10,
+      25,
+      50,
+      100,
+      200
+    ],
+    "repeats": 3,
+    "csv_parts": 8,
+    "spark_cores": 4,
+    "driver_memory": "2g",
+    "scope": "Lectura CSV + transformación + escritura Parquet Snappy; mediana de las repeticiones. El arranque de Spark se mide aparte."
+  },
+  "datasets": {
+    "x1": {
+      "rows": 7787,
+      "files": 8,
+      "csv_mb": 2.9
+    },
+    "x10": {
+      "rows": 77870,
+      "files": 8,
+      "csv_mb": 29.1
+    },
+    "x25": {
+      "rows": 194675,
+      "files": 8,
+      "csv_mb": 73.0
+    },
+    "x50": {
+      "rows": 389350,
+      "files": 8,
+      "csv_mb": 146.2
+    },
+    "x100": {
+      "rows": 778700,
+      "files": 8,
+      "csv_mb": 292.6
+    },
+    "x200": {
+      "rows": 1557400,
+      "files": 8,
+      "csv_mb": 586.9
+    }
+  },
+  "scale": [
+    {
+      "engine": "pandas",
+      "cores": 1,
+      "rows_in": 7787,
+      "rows_out": 7786,
+      "seconds_median": 0.231,
+      "seconds_runs": [
+        0.286,
+        0.231,
+        0.23
+      ],
+      "peak_rss_mb_max": 182.8,
+      "rows_per_second": 33710
+    },
+    {
+      "engine": "spark",
+      "cores": 4,
+      "rows_in": 7787,
+      "rows_out": 7786,
+      "seconds_median": 8.949,
+      "seconds_runs": [
+        9.113,
+        8.949,
+        8.887
+      ],
+      "peak_rss_mb_max": 757.9,
+      "driver_memory": "2g",
+      "startup_seconds_median": 2.768,
+      "rows_per_second": 870
+    },
+    {
+      "engine": "pandas",
+      "cores": 1,
+      "rows_in": 77870,
+      "rows_out": 77869,
+      "seconds_median": 1.414,
+      "seconds_runs": [
+        1.443,
+        1.414,
+        1.189
+      ],
+      "peak_rss_mb_max": 333.5,
+      "rows_per_second": 55071
+    },
+    {
+      "engine": "spark",
+      "cores": 4,
+      "rows_in": 77870,
+      "rows_out": 77869,
+      "seconds_median": 12.775,
+      "seconds_runs": [
+        13.764,
+        12.775,
+        12.532
+      ],
+      "peak_rss_mb_max": 2325.1,
+      "driver_memory": "2g",
+      "startup_seconds_median": 2.578,
+      "rows_per_second": 6095
+    },
+    {
+      "engine": "pandas",
+      "cores": 1,
+      "rows_in": 194675,
+      "rows_out": 194674,
+      "seconds_median": 2.688,
+      "seconds_runs": [
+        2.694,
+        2.688,
+        2.591
+      ],
+      "peak_rss_mb_max": 634.2,
+      "rows_per_second": 72424
+    },
+    {
+      "engine": "spark",
+      "cores": 4,
+      "rows_in": 194675,
+      "rows_out": 194674,
+      "seconds_median": 15.42,
+      "seconds_runs": [
+        16.421,
+        15.379,
+        15.42
+      ],
+      "peak_rss_mb_max": 1667.8,
+      "driver_memory": "2g",
+      "startup_seconds_median": 2.455,
+      "rows_per_second": 12625
+    },
+    {
+      "engine": "pandas",
+      "cores": 1,
+      "rows_in": 389350,
+      "rows_out": 389349,
+      "seconds_median": 5.358,
+      "seconds_runs": [
+        5.348,
+        5.456,
+        5.358
+      ],
+      "peak_rss_mb_max": 995.4,
+      "rows_per_second": 72667
+    },
+    {
+      "engine": "spark",
+      "cores": 4,
+      "rows_in": 389350,
+      "rows_out": 389349,
+      "seconds_median": 19.298,
+      "seconds_runs": [
+        19.298,
+        17.835,
+        19.778
+      ],
+      "peak_rss_mb_max": 1964.1,
+      "driver_memory": "2g",
+      "startup_seconds_median": 2.33,
+      "rows_per_second": 20176
+    },
+    {
+      "engine": "pandas",
+      "cores": 1,
+      "rows_in": 778700,
+      "rows_out": 778699,
+      "seconds_median": 10.473,
+      "seconds_runs": [
+        10.473,
+        10.726,
+        10.472
+      ],
+      "peak_rss_mb_max": 1753.0,
+      "rows_per_second": 74353
+    },
+    {
+      "engine": "spark",
+      "cores": 4,
+      "rows_in": 778700,
+      "rows_out": 778699,
+      "seconds_median": 25.839,
+      "seconds_runs": [
+        27.571,
+        25.294,
+        25.839
+      ],
+      "peak_rss_mb_max": 2749.2,
+      "driver_memory": "2g",
+      "startup_seconds_median": 2.393,
+      "rows_per_second": 30137
+    },
+    {
+      "engine": "pandas",
+      "cores": 1,
+      "rows_in": 1557400,
+      "rows_out": 1557399,
+      "seconds_median": 22.002,
+      "seconds_runs": [
+        22.002,
+        21.755,
+        22.547
+      ],
+      "peak_rss_mb_max": 2808.9,
+      "rows_per_second": 70784
+    },
+    {
+      "engine": "spark",
+      "cores": 4,
+      "rows_in": 1557400,
+      "rows_out": 1557399,
+      "seconds_median": 39.95,
+      "seconds_runs": [
+        39.95,
+        41.694,
+        39.857
+      ],
+      "peak_rss_mb_max": 5432.8,
+      "driver_memory": "2g",
+      "startup_seconds_median": 2.464,
+      "rows_per_second": 38984
+    }
+  ],
+  "cores": [
+    {
+      "engine": "spark",
+      "cores": 1,
+      "rows_in": 1557400,
+      "rows_out": 1557399,
+      "seconds_median": 79.406,
+      "seconds_runs": [
+        79.406,
+        79.767,
+        79.284
+      ],
+      "peak_rss_mb_max": 2748.6,
+      "driver_memory": "2g",
+      "startup_seconds_median": 2.54,
+      "rows_per_second": 19613
+    },
+    {
+      "engine": "spark",
+      "cores": 2,
+      "rows_in": 1557400,
+      "rows_out": 1557399,
+      "seconds_median": 55.012,
+      "seconds_runs": [
+        56.728,
+        54.901,
+        55.012
+      ],
+      "peak_rss_mb_max": 2780.4,
+      "driver_memory": "2g",
+      "startup_seconds_median": 2.601,
+      "rows_per_second": 28310
+    },
+    {
+      "engine": "spark",
+      "cores": 4,
+      "rows_in": 1557400,
+      "rows_out": 1557399,
+      "seconds_median": 38.313,
+      "seconds_runs": [
+        42.682,
+        38.313,
+        37.395
+      ],
+      "peak_rss_mb_max": 2746.6,
+      "driver_memory": "2g",
+      "startup_seconds_median": 2.473,
+      "rows_per_second": 40649
+    }
+  ],
+  "charts": [
+    "benchmark_tiempo.png",
+    "benchmark_memoria.png",
+    "benchmark_nucleos.png"
+  ],
+  "memoria_limitada": {
+    "factor": 400,
+    "rows": 3114800,
+    "files": 66,
+    "csv_mb": 1175.5,
+    "limite_gb": 4.0,
+    "driver_memory": "1g",
+    "spark_cores": 2,
+    "spark_max_partition_mb": 32,
+    "pandas_sin_limite": {
+      "elapsed_seconds": 43.597,
+      "rows_in": 3114800,
+      "rows_out": 3114799,
+      "peak_rss_mb": 6095.4,
+      "ok": true
+    },
+    "pandas": {
+      "ok": false,
+      "error": "pyarrow.lib.ArrowMemoryError: malloc of size 134217728 failed",
+      "peak_rss_mb": 3487.4
+    },
+    "spark": {
+      "elapsed_seconds": 100.165,
+      "startup_seconds": 2.4241163720000714,
+      "rows_in": 3114800,
+      "rows_out": 3114799,
+      "peak_rss_mb": 1774.2,
+      "ok": true
+    }
+  }
+}

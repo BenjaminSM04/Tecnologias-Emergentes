@@ -38,5 +38,36 @@ columnas con los mismos valores. En esta ejecución local, Pandas tardó 0,290 s
 y Spark 5,903 s de ETL, más 1,013 s de arranque. El ETL de Spark tardó 20,32
 veces lo que tardó Pandas en este conjunto de datos.
 
+## Benchmark de escalabilidad (Pandas vs PySpark)
+
+`benchmark_escalabilidad.py` replica el catálogo (factores 1 a 200, hasta
+1.557.400 registros) en 8 CSV, ejecuta cada ETL 3 veces en un proceso aislado y
+registra la mediana del tiempo y el pico de RAM (incluida la JVM). Con el mayor
+volumen repite Spark con 1, 2 y 4 núcleos, y con `--solo-memoria 400` compara
+ambos motores con memoria limitada (Pandas con 4 GB, Spark con driver de 1 GB).
+
+```bash
+python spark/benchmark_escalabilidad.py                 # escala y núcleos
+python spark/benchmark_escalabilidad.py --solo-memoria 400 --limite-gb 4
+```
+
+Resultados en [`benchmark_escalabilidad.json`](benchmark_escalabilidad.json) y
+los gráficos `benchmark_tiempo.png`, `benchmark_memoria.png` y
+`benchmark_nucleos.png`:
+
+| Registros | Pandas (s) | Spark local[4] (s) | RAM Pandas (MB) | RAM Spark (MB) |
+|---:|---:|---:|---:|---:|
+| 7.787 | 0,23 | 8,95 | 183 | 758 |
+| 389.350 | 5,36 | 19,30 | 995 | 1.964 |
+| 1.557.400 | 22,00 | 39,95 | 2.809 | 5.433 |
+
+- Spark con 1.557.400 registros: 79,4 s (1 núcleo), 55,0 s (2) y 38,3 s (4).
+- 3.114.800 registros (1,15 GB de CSV): Pandas necesita 6,0 GB; con 4 GB falla
+  por falta de memoria, mientras Spark con 1 GB de driver termina en 100 s.
+
+Pandas es más rápido en un solo equipo con el volumen actual; Spark escala con
+los núcleos y procesa datos que no caben en memoria. Por eso el DAG diario usa
+Pandas y Spark queda como ruta de crecimiento hacia HDFS/Hive.
+
 Para publicar el Parquet en el clúster local y consultarlo, sigue
 [las instrucciones de HDFS y Hive](../hadoop/README.md).
