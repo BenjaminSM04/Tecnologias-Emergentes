@@ -14,8 +14,8 @@ function Ejecutar {
     if ($LASTEXITCODE -ne 0) { throw "Falló: $exe $($argumentos -join ' ')" }
 }
 
-Paso "1/5 Iniciando Minikube (2 CPU, 4 GB)"
-Ejecutar minikube @("start", "--driver=docker", "--cpus=2", "--memory=4096")
+Paso "1/5 Iniciando Minikube (4 CPU, 6 GB)"
+Ejecutar minikube @("start", "--driver=docker", "--cpus=4", "--memory=6144")
 Ejecutar minikube @("addons", "enable", "metrics-server")
 
 Paso "2/5 Construyendo y cargando imágenes"

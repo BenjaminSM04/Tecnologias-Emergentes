@@ -77,7 +77,9 @@ def _counts(series: pd.Series, n: int | None = None) -> list[dict]:
 
 # ---------------------------------------------------------------- endpoints
 @app.get("/health", tags=["sistema"])
-def health():
+async def health():
+    # async: se responde en el bucle de eventos sin esperar turno en el pool de hilos que usan
+    # los endpoints pesados, para que las sondas de Kubernetes no fallen cuando la API está saturada.
     return {"status": "ok", "data": DATA_PATH.exists(), "model": MODEL_PATH.exists()}
 
 

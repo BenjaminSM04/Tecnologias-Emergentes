@@ -4,7 +4,7 @@
 set -euo pipefail
 
 echo "== 1/5 Iniciando Minikube (2 CPU, 4 GB) =="
-minikube start --driver=docker --cpus=2 --memory=4096
+minikube start --driver=docker --cpus=4 --memory=6144
 minikube addons enable metrics-server
 
 echo "== 2/5 Construyendo y cargando imágenes =="

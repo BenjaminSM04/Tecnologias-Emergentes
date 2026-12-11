@@ -35,19 +35,25 @@ spec:
             preStop:
               exec:
                 command: ["sleep", "5"]
+          # Las sondas toleran la latencia de un pod saturado: en la primera prueba del HPA,
+          # con el timeout por defecto (1 s) la liveness reiniciaba pods ocupados pero sanos
+          # y el resto recibía aún más carga (fallo en cascada).
           readinessProbe:
             httpGet:
               path: /health
               port: 8000
             initialDelaySeconds: 5
             periodSeconds: 5
-            failureThreshold: 2
+            timeoutSeconds: 3
+            failureThreshold: 3
           livenessProbe:
             httpGet:
               path: /health
               port: 8000
             initialDelaySeconds: 20
-            periodSeconds: 20
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6
           resources:
             requests:
               cpu: 100m

@@ -376,7 +376,7 @@ def main() -> None:
     p.add_argument("--duracion-fallo", type=int, default=60)
     p.add_argument("--usuarios-hpa", type=int, default=150)
     p.add_argument("--duracion-hpa", type=int, default=180)
-    p.add_argument("--observar-bajada", type=int, default=150)
+    p.add_argument("--observar-bajada", type=int, default=240)
     a = p.parse_args()
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
