@@ -12,6 +12,13 @@
 | `api-service.yaml` | Service **`api`** (el Nginx del frontend hace proxy a `http://api:8000`), NodePort `30800` |
 | `frontend-deployment.yaml` | Deployment `frontend`: imagen `streaming-analytics-frontend:1.0`, puerto 80 |
 | `frontend-service.yaml` | Service `frontend`, NodePort `30080` |
+| `api-hpa.yaml` | HorizontalPodAutoscaler: 2 a 6 réplicas de la API al 60 % de CPU (requiere `metrics-server`) |
+| `api-pdb.yaml` | PodDisruptionBudget: al menos 1 réplica de la API disponible durante interrupciones voluntarias |
+
+El Deployment de la API usa `RollingUpdate` con `maxUnavailable: 0` y un `preStop` de 5 s, para que
+las actualizaciones y reinicios no corten peticiones en curso. El límite de memoria del pod es 1 GiB
+porque en la prueba de estrés (`tests/carga/`) un proceso llegó a ~740 MB, y la API carga el dataset y
+el modelo al iniciar, así que el pod solo pasa a *Ready* cuando ya puede responder predicciones.
 
 ## Pasos
 
@@ -37,6 +44,32 @@
    Alternativa sin túnel: `kubectl -n streaming port-forward svc/frontend 18080:80` → http://localhost:18080
 
 4. Panel de Kubernetes: `minikube dashboard`
+
+## Pruebas de escalabilidad y recuperación ante fallos
+
+`pruebas/prueba_k8s.py` ejecuta seis pruebas sobre el clúster y genera carga **dentro** del clúster con
+un Job que usa la imagen de la API y `tests/carga/prueba_carga.py` (montado como ConfigMap):
+
+| # | Prueba | Qué mide |
+|---|---|---|
+| 1 | Línea base (2 réplicas) | Peticiones/s, latencia p50/p95/p99 y errores |
+| 2 | Escalado manual 2 → 4 → 2 | Tiempo hasta tener las réplicas listas y cambio en rendimiento |
+| 3 | Eliminación de un pod en plena carga | Tiempo de recuperación y peticiones perdidas |
+| 4 | Caída del proceso uvicorn (`kill 1`) | Reinicio por el kubelet y peticiones perdidas |
+| 5 | `rollout restart` en plena carga | Actualización progresiva sin caída |
+| 6 | Autoescalado HPA con 150 usuarios | Réplicas y CPU en el tiempo, subida y bajada |
+
+Todo el proceso (Minikube, metrics-server, imágenes, despliegue y pruebas) en un solo comando:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File k8s\pruebas\ejecutar_pruebas.ps1   # Windows
+```
+```bash
+bash k8s/pruebas/ejecutar_pruebas.sh                                       # Linux/macOS
+```
+
+Con el clúster ya desplegado basta `python k8s/pruebas/prueba_k8s.py` (opcional `--solo 3 4`).
+Los resultados (`resultados_k8s.json`, `registro_k8s.txt` y gráficos) quedan en `evidencias/k8s_pruebas/`.
 
 ## Evidencias
 Capturas de `kubectl get pods,svc -n streaming`, `minikube dashboard` y del dashboard funcionando en `evidencias/`.

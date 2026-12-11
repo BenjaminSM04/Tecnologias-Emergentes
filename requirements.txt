@@ -14,4 +14,5 @@ pydantic==2.13.5
 mlflow==3.18.0
 # Pruebas
 pytest
+psutil          # pruebas de carga: CPU y memoria del servidor
 httpx

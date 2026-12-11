@@ -1,0 +1,12 @@
+# Garantiza que al menos una réplica de la API siga atendiendo durante
+# interrupciones voluntarias (drenado de nodos, mantenimiento).
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: api
+  namespace: streaming
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: api

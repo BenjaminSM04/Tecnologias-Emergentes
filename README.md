@@ -41,10 +41,11 @@ para analizar, procesar y predecir contenidos de un catálogo de streaming, apli
 | `api/` | API REST FastAPI + Dockerfile | Persona 1 |
 | `frontend/` | Dashboard interactivo (HTML/JS + Chart.js) + Dockerfile Nginx | Persona 1 |
 | `tests/` | Pruebas automáticas de la API | Persona 1 |
+| `tests/carga/` | Pruebas de carga y estrés de la API ([README](tests/carga/README.md)) | Todos |
 | `spark/` | ETL distribuido con PySpark | Persona 2 |
 | `hadoop/` | HDFS + Hive (docker-compose) y consultas HiveQL | Persona 2 |
 | `airflow/` | DAGs de orquestación | Persona 3 |
-| `k8s/` | Manifiestos Kubernetes / Minikube | Persona 3 |
+| `k8s/` | Manifiestos Kubernetes / Minikube, HPA, PDB y pruebas de fallos (`k8s/pruebas/`) | Persona 3 |
 | `docs/` | EDA, plan de trabajo, diagramas C4 | Todos |
 | `evidencias/` | Capturas de ejecución | Todos |
 
@@ -121,3 +122,11 @@ curl -X POST http://localhost:8000/api/predict -H "Content-Type: application/jso
 ## Resultados del ETL
 
 Ver `data/processed/etl_report.json`: 7.787 → 7.786 registros, 24 columnas, CSV 3,6 MB vs Parquet 1,8 MB (**compresión ≈ 2x**).
+
+## Validación de rendimiento y escalabilidad
+
+| Prueba | Cómo ejecutarla | Resultados |
+|---|---|---|
+| Benchmark Pandas vs PySpark | `python spark/benchmark_escalabilidad.py` | [`spark/README.md`](spark/README.md#benchmark-de-escalabilidad-pandas-vs-pyspark) |
+| Carga y estrés de la API | `python tests/carga/prueba_carga.py --url http://localhost:8000` | [`tests/carga/README.md`](tests/carga/README.md) |
+| Escalado y fallos en Kubernetes | `powershell -ExecutionPolicy Bypass -File k8s\pruebas\ejecutar_pruebas.ps1` | [`k8s/README.md`](k8s/README.md) |

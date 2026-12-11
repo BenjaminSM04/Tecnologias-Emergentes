@@ -7,6 +7,12 @@ metadata:
     app: api
 spec:
   replicas: 2
+  # Actualización progresiva sin caída: crea un pod nuevo antes de retirar uno viejo
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
   selector:
     matchLabels:
       app: api
@@ -24,12 +30,18 @@ spec:
           envFrom:
             - configMapRef:
                 name: api-config
+          # Antes de detener el pod espera 5 s para que el Service deje de enviarle tráfico
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sleep", "5"]
           readinessProbe:
             httpGet:
               path: /health
               port: 8000
             initialDelaySeconds: 5
-            periodSeconds: 10
+            periodSeconds: 5
+            failureThreshold: 2
           livenessProbe:
             httpGet:
               path: /health
@@ -42,4 +54,6 @@ spec:
               memory: 256Mi
             limits:
               cpu: 500m
-              memory: 768Mi
+              # En la prueba de estrés el proceso llegó a ~740 MB con 150 usuarios:
+              # 1Gi deja margen para que el pod no sea eliminado por falta de memoria (OOMKilled).
+              memory: 1Gi
