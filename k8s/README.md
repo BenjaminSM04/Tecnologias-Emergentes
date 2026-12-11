@@ -71,5 +71,22 @@ bash k8s/pruebas/ejecutar_pruebas.sh                                       # Lin
 Con el clúster ya desplegado basta `python k8s/pruebas/prueba_k8s.py` (opcional `--solo 3 4`).
 Los resultados (`resultados_k8s.json`, `registro_k8s.txt` y gráficos) quedan en `evidencias/k8s_pruebas/`.
 
+### Resultados (Minikube, 4 CPU y 6 GB)
+
+| # | Usuarios | Pet./s | p95 (ms) | Errores | Recuperación / escalado |
+|---|---:|---:|---:|---:|---|
+| 1 | 50 | 34,4 | 2.911 | 0,25 % | — |
+| 2 | 50 | 65,2 | 1.920 | 0,00 % | 2 → 4 réplicas listas en 6,8 s |
+| 3 | 20 | 23,3 | 2.276 | 0,63 % | Pod de reemplazo listo en 11,9 s |
+| 4 | 20 | 22,5 | 2.186 | 1,80 % | Contenedor reiniciado y listo en 13,8 s |
+| 5 | 20 | 36,9 | 1.464 | 0,77 % | Rollout completo en 22,9 s |
+| 6 | 150 | 76,6 | 3.891 | 2,98 % | 2 → 6 réplicas en menos de 30 s; luego baja a 3 |
+
+En la primera ejecución la prueba 6 tuvo 75 % de errores: con el timeout por defecto (1 s), la
+*liveness probe* reiniciaba pods saturados pero sanos y el resto recibía más carga (fallo en
+cascada). Se corrigió con `/health` asíncrono, sondas más tolerantes (timeout 5 s, 6 fallos) y
+Minikube con 4 CPU. Tras borrar un pod, el rendimiento queda en la mitad porque el Service balancea
+conexiones, no peticiones: los clientes con conexiones persistentes siguen en el pod que sobrevivió.
+
 ## Evidencias
 Capturas de `kubectl get pods,svc -n streaming`, `minikube dashboard` y del dashboard funcionando en `evidencias/`.
