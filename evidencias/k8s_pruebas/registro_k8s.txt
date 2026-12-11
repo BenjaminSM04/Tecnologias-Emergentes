@@ -1,0 +1,259 @@
+[21:44:54] Contexto minikube | nodo {'cpu': '12', 'memoria': '8084108Ki', 'kubelet': 'v1.37.0'}
+$ kubectl get pods,svc,hpa -n streaming -o wide
+NAME                            READY   STATUS    RESTARTS   AGE   IP           NODE       NOMINATED NODE   READINESS GATES
+pod/api-fbd699c4c-ctb7c         1/1     Running   0          75s   10.244.0.5   minikube   <none>           <none>
+pod/api-fbd699c4c-rx56p         1/1     Running   0          75s   10.244.0.4   minikube   <none>           <none>
+pod/frontend-76cd898569-4cwxv   1/1     Running   0          75s   10.244.0.6   minikube   <none>           <none>
+
+NAME               TYPE       CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE   SELECTOR
+service/api        NodePort   10.107.128.170   <none>        8000:30800/TCP   75s   app=api
+service/frontend   NodePort   10.100.149.167   <none>        80:30080/TCP     75s   app=frontend
+
+NAME                                      REFERENCE        TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/api   Deployment/api   cpu: <unknown>/60%   2         6         2          76s
+[21:44:55] Estado inicial
+NAME                            READY   STATUS    RESTARTS   AGE   IP           NODE       NOMINATED NODE   READINESS GATES
+pod/api-fbd699c4c-ctb7c         1/1     Running   0          75s   10.244.0.5   minikube   <none>           <none>
+pod/api-fbd699c4c-rx56p         1/1     Running   0          75s   10.244.0.4   minikube   <none>           <none>
+pod/frontend-76cd898569-4cwxv   1/1     Running   0          75s   10.244.0.6   minikube   <none>           <none>
+
+NAME               TYPE       CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE   SELECTOR
+service/api        NodePort   10.107.128.170   <none>        8000:30800/TCP   75s   app=api
+service/frontend   NodePort   10.100.149.167   <none>        80:30080/TCP     75s   app=frontend
+
+NAME                                      REFERENCE        TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/api   Deployment/api   cpu: <unknown>/60%   2         6         2          76s
+
+$ kubectl delete hpa api -n streaming --ignore-not-found
+horizontalpodautoscaler.autoscaling "api" deleted from streaming namespace
+[21:44:55] == Prueba 1: línea base con 2 réplicas ==
+$ kubectl scale deploy/api -n streaming --replicas=2
+deployment.apps/api scaled
+[21:45:48]    rps=25.8 p95=3785.9 ms errores=2.47%
+[21:45:48] == Prueba 2: escalado manual 2 -> 4 réplicas ==
+$ kubectl scale deploy/api -n streaming --replicas=4
+deployment.apps/api scaled
+[21:46:00]    4 réplicas listas en 11.99 s
+$ kubectl scale deploy/api -n streaming --replicas=2
+deployment.apps/api scaled
+[21:46:52]    rps=42.9 p95=2697.4 ms errores=0.35% | reducción a 2 en 0.33 s
+[21:46:52] == Prueba 3: eliminación de un pod en plena carga ==
+$ kubectl delete pod api-fbd699c4c-ctb7c -n streaming --wait=false
+pod "api-fbd699c4c-ctb7c" deleted from streaming namespace
+[21:47:59]    recuperado en 12.03 s | errores=9 (0.66%) de 1362 peticiones
+[21:47:59] == Prueba 4: caída del proceso uvicorn dentro del contenedor ==
+$ kubectl exec api-fbd699c4c-klwq5 -n streaming -- sh -c kill 1
+[21:49:05]    reiniciado y listo en 13.76 s | errores=29 (2.1%)
+[21:49:05] == Prueba 5: actualización progresiva (rollout restart) en plena carga ==
+$ kubectl rollout restart deploy/api -n streaming
+deployment.apps/api restarted
+$ kubectl rollout status deploy/api -n streaming --timeout=240s
+Waiting for deployment "api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "api" rollout to finish: 1 old replicas are pending termination...
+deployment "api" successfully rolled out
+[21:50:42]    rollout en 23.8 s | errores=24 (0.72%)
+[21:50:42] == Prueba 6: autoescalado HPA por CPU ==
+$ kubectl apply -f C:\Users\Benja\Downloads\Tecnologias-Emergentes\k8s\api-hpa.yaml
+horizontalpodautoscaler.autoscaling/api created
+[21:54:16]    carga terminada; observando la reducción durante 150 s
+[21:56:46]    réplicas: 2 -> 6 -> 6 | rps=8.3 p95=4885.3 ms errores=74.93%
+$ kubectl get pods,svc,hpa -n streaming -o wide
+NAME                            READY   STATUS    RESTARTS        AGE     IP            NODE       NOMINATED NODE   READINESS GATES
+pod/api-65486b7845-55lbf        1/1     Running   0               7m13s   10.244.0.16   minikube   <none>           <none>
+pod/api-65486b7845-5nr9c        1/1     Running   2 (2m40s ago)   5m33s   10.244.0.20   minikube   <none>           <none>
+pod/api-65486b7845-5zxx6        1/1     Running   2 (2m37s ago)   5m49s   10.244.0.18   minikube   <none>           <none>
+pod/api-65486b7845-9snds        1/1     Running   2 (2m51s ago)   7m24s   10.244.0.15   minikube   <none>           <none>
+pod/api-65486b7845-c4zjv        1/1     Running   1 (4m16s ago)   5m49s   10.244.0.17   minikube   <none>           <none>
+pod/api-65486b7845-gv895        1/1     Running   2 (2m39s ago)   5m33s   10.244.0.21   minikube   <none>           <none>
+pod/frontend-76cd898569-4cwxv   1/1     Running   0               13m     10.244.0.6    minikube   <none>           <none>
+
+NAME               TYPE       CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE   SELECTOR
+service/api        NodePort   10.107.128.170   <none>        8000:30800/TCP   13m   app=api
+service/frontend   NodePort   10.100.149.167   <none>        80:30080/TCP     13m   app=frontend
+
+NAME                                      REFERENCE        TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/api   Deployment/api   cpu: 3%/60%   2         6         6          6m4s
+[21:56:46] Estado final
+NAME                            READY   STATUS    RESTARTS        AGE     IP            NODE       NOMINATED NODE   READINESS GATES
+pod/api-65486b7845-55lbf        1/1     Running   0               7m13s   10.244.0.16   minikube   <none>           <none>
+pod/api-65486b7845-5nr9c        1/1     Running   2 (2m40s ago)   5m33s   10.244.0.20   minikube   <none>           <none>
+pod/api-65486b7845-5zxx6        1/1     Running   2 (2m37s ago)   5m49s   10.244.0.18   minikube   <none>           <none>
+pod/api-65486b7845-9snds        1/1     Running   2 (2m51s ago)   7m24s   10.244.0.15   minikube   <none>           <none>
+pod/api-65486b7845-c4zjv        1/1     Running   1 (4m16s ago)   5m49s   10.244.0.17   minikube   <none>           <none>
+pod/api-65486b7845-gv895        1/1     Running   2 (2m39s ago)   5m33s   10.244.0.21   minikube   <none>           <none>
+pod/frontend-76cd898569-4cwxv   1/1     Running   0               13m     10.244.0.6    minikube   <none>           <none>
+
+NAME               TYPE       CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE   SELECTOR
+service/api        NodePort   10.107.128.170   <none>        8000:30800/TCP   13m   app=api
+service/frontend   NodePort   10.100.149.167   <none>        80:30080/TCP     13m   app=frontend
+
+NAME                                      REFERENCE        TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/api   Deployment/api   cpu: 3%/60%   2         6         6          6m4s
+
+$ kubectl get events -n streaming --sort-by=.lastTimestamp
+LAST SEEN   TYPE      REASON                         OBJECT                           MESSAGE
+13m         Normal    ScalingReplicaSet              deployment/api                   Scaled up replica set api-fbd699c4c from 0 to 2
+13m         Normal    SuccessfulCreate               replicaset/api-fbd699c4c         Created pod: api-fbd699c4c-ctb7c
+13m         Normal    ScalingReplicaSet              deployment/frontend              Scaled up replica set frontend-76cd898569 from 0 to 1
+13m         Normal    SuccessfulCreate               replicaset/frontend-76cd898569   Created pod: frontend-76cd898569-4cwxv
+13m         Normal    Scheduled                      pod/api-fbd699c4c-ctb7c          Successfully assigned streaming/api-fbd699c4c-ctb7c to minikube
+13m         Normal    SuccessfulCreate               replicaset/api-fbd699c4c         Created pod: api-fbd699c4c-rx56p
+13m         Normal    Scheduled                      pod/frontend-76cd898569-4cwxv    Successfully assigned streaming/frontend-76cd898569-4cwxv to minikube
+13m         Normal    Scheduled                      pod/api-fbd699c4c-rx56p          Successfully assigned streaming/api-fbd699c4c-rx56p to minikube
+13m         Normal    Created                        pod/frontend-76cd898569-4cwxv    Container created
+13m         Normal    Created                        pod/api-fbd699c4c-rx56p          Container created
+13m         Normal    Started                        pod/api-fbd699c4c-rx56p          Container started
+13m         Normal    Pulled                         pod/api-fbd699c4c-rx56p          Container image "streaming-analytics-api:1.0" already present on machine and can be accessed by the pod
+13m         Normal    Pulled                         pod/frontend-76cd898569-4cwxv    Container image "streaming-analytics-frontend:1.0" already present on machine and can be accessed by the pod
+13m         Normal    Pulled                         pod/api-fbd699c4c-ctb7c          Container image "streaming-analytics-api:1.0" already present on machine and can be accessed by the pod
+13m         Normal    Created                        pod/api-fbd699c4c-ctb7c          Container created
+13m         Normal    Started                        pod/api-fbd699c4c-ctb7c          Container started
+13m         Normal    Started                        pod/frontend-76cd898569-4cwxv    Container started
+13m         Warning   Unhealthy                      pod/api-fbd699c4c-ctb7c          Readiness probe failed: Get "http://10.244.0.5:8000/health": dial tcp 10.244.0.5:8000: connect: connection refused
+12m         Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/api      invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+12m         Warning   FailedGetResourceMetric        horizontalpodautoscaler/api      failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+11m         Warning   FailedGetResourceMetric        horizontalpodautoscaler/api      failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+11m         Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/api      invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+11m         Normal    Scheduled                      pod/carga-base-488qm             Successfully assigned streaming/carga-base-488qm to minikube
+11m         Normal    SuccessfulCreate               job/carga-base                   Created pod: carga-base-488qm
+11m         Normal    Pulled                         pod/carga-base-488qm             Container image "streaming-analytics-api:1.0" already present on machine and can be accessed by the pod
+11m         Normal    Created                        pod/carga-base-488qm             Container created
+11m         Normal    Started                        pod/carga-base-488qm             Container started
+11m         Warning   Unhealthy                      pod/api-fbd699c4c-ctb7c          Liveness probe failed: Get "http://10.244.0.5:8000/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+11m         Warning   Unhealthy                      pod/api-fbd699c4c-rx56p          Readiness probe failed: Get "http://10.244.0.4:8000/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+10m         Normal    Completed                      job/carga-base                   Job completed
+10m         Normal    SuccessfulCreate               replicaset/api-fbd699c4c         Created pod: api-fbd699c4c-gm4r6
+10m         Normal    Scheduled                      pod/api-fbd699c4c-gm4r6          Successfully assigned streaming/api-fbd699c4c-gm4r6 to minikube
+10m         Normal    ScalingReplicaSet              deployment/api                   Scaled up replica set api-fbd699c4c from 2 to 4
+10m         Normal    SuccessfulCreate               replicaset/api-fbd699c4c         Created pod: api-fbd699c4c-ngwlh
+10m         Normal    Scheduled                      pod/api-fbd699c4c-ngwlh          Successfully assigned streaming/api-fbd699c4c-ngwlh to minikube
+10m         Normal    Created                        pod/api-fbd699c4c-gm4r6          Container created
+10m         Normal    Started                        pod/api-fbd699c4c-gm4r6          Container started
+10m         Normal    Started                        pod/api-fbd699c4c-ngwlh          Container started
+10m         Normal    Pulled                         pod/api-fbd699c4c-gm4r6          Container image "streaming-analytics-api:1.0" already present on machine and can be accessed by the pod
+10m         Normal    Pulled                         pod/api-fbd699c4c-ngwlh          Container image "streaming-analytics-api:1.0" already present on machine and can be accessed by the pod
+10m         Normal    Created                        pod/api-fbd699c4c-ngwlh          Container created
+10m         Warning   Unhealthy                      pod/api-fbd699c4c-gm4r6          Readiness probe failed: Get "http://10.244.0.8:8000/health": dial tcp 10.244.0.8:8000: connect: connection refused
+10m         Warning   Unhealthy                      pod/api-fbd699c4c-ngwlh          Readiness probe failed: Get "http://10.244.0.9:8000/health": dial tcp 10.244.0.9:8000: connect: connection refused
+10m         Normal    Scheduled                      pod/carga-4rep-jdhnk             Successfully assigned streaming/carga-4rep-jdhnk to minikube
+10m         Normal    SuccessfulCreate               job/carga-4rep                   Created pod: carga-4rep-jdhnk
+10m         Normal    Pulled                         pod/carga-4rep-jdhnk             Container image "streaming-analytics-api:1.0" already present on machine and can be accessed by the pod
+10m         Normal    Created                        pod/carga-4rep-jdhnk             Container created
+10m         Normal    Started                        pod/carga-4rep-jdhnk             Container started
+10m         Warning   Unhealthy                      pod/api-fbd699c4c-gm4r6          Readiness probe failed: Get "http://10.244.0.8:8000/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+10m         Warning   Unhealthy                      pod/api-fbd699c4c-ctb7c          Readiness probe failed: Get "http://10.244.0.5:8000/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+9m55s       Normal    Completed                      job/carga-4rep                   Job completed
+9m54s       Normal    SuccessfulDelete               replicaset/api-fbd699c4c         Deleted pod: api-fbd699c4c-ngwlh
+9m54s       Normal    SuccessfulDelete               replicaset/api-fbd699c4c         Deleted pod: api-fbd699c4c-gm4r6
+9m54s       Normal    Killing                        pod/api-fbd699c4c-ngwlh          Stopping container api
+9m54s       Normal    Killing                        pod/api-fbd699c4c-gm4r6          Stopping container api
+9m54s       Normal    ScalingReplicaSet              deployment/api                   Scaled down replica set api-fbd699c4c from 4 to 2
+9m53s       Normal    Scheduled                      pod/carga-borrado-8lrg6          Successfully assigned streaming/carga-borrado-8lrg6 to minikube
+9m53s       Normal    SuccessfulCreate               job/carga-borrado                Created pod: carga-borrado-8lrg6
+9m52s       Normal    Pulled                         pod/carga-borrado-8lrg6          Container image "streaming-analytics-api:1.0" already present on machine and can be accessed by the pod
+9m52s       Normal    Created                        pod/carga-borrado-8lrg6          Container created
+9m52s       Normal    Started                        pod/carga-borrado-8lrg6          Container started
+9m37s       Normal    Killing                        pod/api-fbd699c4c-ctb7c          Stopping container api
+9m37s       Normal    SuccessfulCreate               replicaset/api-fbd699c4c         Created pod: api-fbd699c4c-klwq5
+9m37s       Normal    Scheduled                      pod/api-fbd699c4c-klwq5          Successfully assigned streaming/api-fbd699c4c-klwq5 to minikube
+8m47s       Normal    Completed                      job/carga-borrado                Job completed
+8m46s       Normal    Started                        pod/carga-kill-j2czt             Container started
+8m46s       Normal    Created                        pod/carga-kill-j2czt             Container created
+8m46s       Normal    Pulled                         pod/carga-kill-j2czt             Container image "streaming-analytics-api:1.0" already present on machine and can be accessed by the pod
+8m46s       Normal    Scheduled                      pod/carga-kill-j2czt             Successfully assigned streaming/carga-kill-j2czt to minikube
+8m46s       Normal    SuccessfulCreate               job/carga-kill                   Created pod: carga-kill-j2czt
+8m30s       Warning   Unhealthy                      pod/api-fbd699c4c-klwq5          Readiness probe failed: Get "http://10.244.0.12:8000/health": read tcp 10.244.0.1:52132->10.244.0.12:8000: read: connection reset by peer
+8m28s       Normal    Pulled                         pod/api-fbd699c4c-klwq5          Container image "streaming-analytics-api:1.0" already present on machine and can be accessed by the pod
+8m28s       Normal    Created                        pod/api-fbd699c4c-klwq5          Container created
+8m28s       Normal    Started                        pod/api-fbd699c4c-klwq5          Container started
+7m41s       Normal    Completed                      job/carga-kill                   Job completed
+7m40s       Normal    Started                        pod/carga-rollout-28q6r          Container started
+7m40s       Normal    Created                        pod/carga-rollout-28q6r          Container created
+7m40s       Normal    SuccessfulCreate               job/carga-rollout                Created pod: carga-rollout-28q6r
+7m40s       Normal    Scheduled                      pod/carga-rollout-28q6r          Successfully assigned streaming/carga-rollout-28q6r to minikube
+7m40s       Normal    Pulled                         pod/carga-rollout-28q6r          Container image "streaming-analytics-api:1.0" already present on machine and can be accessed by the pod
+7m24s       Normal    SuccessfulCreate               replicaset/api-65486b7845        Created pod: api-65486b7845-9snds
+7m24s       Normal    ScalingReplicaSet              deployment/api                   Scaled up replica set api-65486b7845 from 0 to 1
+7m24s       Normal    Scheduled                      pod/api-65486b7845-9snds         Successfully assigned streaming/api-65486b7845-9snds to minikube
+7m13s       Normal    ScalingReplicaSet              deployment/api                   Scaled down replica set api-fbd699c4c from 2 to 1
+7m13s       Normal    SuccessfulCreate               replicaset/api-65486b7845        Created pod: api-65486b7845-55lbf
+7m13s       Normal    Scheduled                      pod/api-65486b7845-55lbf         Successfully assigned streaming/api-65486b7845-55lbf to minikube
+7m13s       Normal    SuccessfulDelete               replicaset/api-fbd699c4c         Deleted pod: api-fbd699c4c-klwq5
+7m13s       Normal    ScalingReplicaSet              deployment/api                   Scaled up replica set api-65486b7845 from 1 to 2
+7m13s       Normal    Killing                        pod/api-fbd699c4c-klwq5          Stopping container api
+7m12s       Normal    Created                        pod/api-65486b7845-55lbf         Container created
+7m12s       Normal    Started                        pod/api-65486b7845-55lbf         Container started
+7m12s       Normal    Pulled                         pod/api-65486b7845-55lbf         Container image "streaming-analytics-api:1.0" already present on machine and can be accessed by the pod
+7m7s        Warning   Unhealthy                      pod/api-fbd699c4c-klwq5          Readiness probe failed: Get "http://10.244.0.12:8000/health": dial tcp 10.244.0.12:8000: connect: connection refused
+7m6s        Warning   Unhealthy                      pod/api-65486b7845-55lbf         Readiness probe failed: Get "http://10.244.0.16:8000/health": dial tcp 10.244.0.16:8000: connect: connection refused
+7m1s        Normal    Killing                        pod/api-fbd699c4c-rx56p          Stopping container api
+7m1s        Normal    ScalingReplicaSet              deployment/api                   Scaled down replica set api-fbd699c4c from 1 to 0
+7m1s        Normal    SuccessfulDelete               replicaset/api-fbd699c4c         Deleted pod: api-fbd699c4c-rx56p
+6m54s       Warning   Unhealthy                      pod/api-fbd699c4c-rx56p          Readiness probe failed: Get "http://10.244.0.4:8000/health": dial tcp 10.244.0.4:8000: connect: connection refused
+6m5s        Normal    Completed                      job/carga-rollout                Job completed
+5m49s       Normal    SuccessfulRescale              horizontalpodautoscaler/api      New size: 4; reason: cpu resource utilization (percentage of request) above target
+5m49s       Normal    SuccessfulCreate               replicaset/api-65486b7845        Created pod: api-65486b7845-5zxx6
+5m49s       Normal    Scheduled                      pod/api-65486b7845-c4zjv         Successfully assigned streaming/api-65486b7845-c4zjv to minikube
+5m49s       Normal    SuccessfulCreate               replicaset/api-65486b7845        Created pod: api-65486b7845-c4zjv
+5m49s       Normal    ScalingReplicaSet              deployment/api                   Scaled up replica set api-65486b7845 from 2 to 4
+5m49s       Normal    Scheduled                      pod/api-65486b7845-5zxx6         Successfully assigned streaming/api-65486b7845-5zxx6 to minikube
+5m43s       Normal    Pulled                         pod/carga-hpa-bwd9q              Container image "streaming-analytics-api:1.0" already present on machine and can be accessed by the pod
+5m43s       Normal    Created                        pod/carga-hpa-bwd9q              Container created
+5m43s       Normal    Scheduled                      pod/carga-hpa-bwd9q              Successfully assigned streaming/carga-hpa-bwd9q to minikube
+5m43s       Normal    SuccessfulCreate               job/carga-hpa                    Created pod: carga-hpa-bwd9q
+5m42s       Normal    Started                        pod/carga-hpa-bwd9q              Container started
+5m33s       Normal    Scheduled                      pod/api-65486b7845-5nr9c         Successfully assigned streaming/api-65486b7845-5nr9c to minikube
+5m33s       Normal    Scheduled                      pod/api-65486b7845-gv895         Successfully assigned streaming/api-65486b7845-gv895 to minikube
+5m33s       Normal    SuccessfulCreate               replicaset/api-65486b7845        Created pod: api-65486b7845-5nr9c
+5m33s       Normal    SuccessfulRescale              horizontalpodautoscaler/api      New size: 6; reason: cpu resource utilization (percentage of request) above target
+5m33s       Normal    ScalingReplicaSet              deployment/api                   Scaled up replica set api-65486b7845 from 4 to 6
+5m33s       Normal    SuccessfulCreate               replicaset/api-65486b7845        Created pod: api-65486b7845-gv895
+4m52s       Warning   Unhealthy                      pod/api-65486b7845-5nr9c         Liveness probe failed: Get "http://10.244.0.20:8000/health": dial tcp 10.244.0.20:8000: connect: connection refused
+4m52s       Warning   Unhealthy                      pod/api-65486b7845-gv895         Liveness probe failed: Get "http://10.244.0.21:8000/health": dial tcp 10.244.0.21:8000: connect: connection refused
+4m47s       Normal    Killing                        pod/api-65486b7845-c4zjv         Container api failed liveness probe, will be restarted
+4m47s       Warning   Unhealthy                      pod/api-65486b7845-c4zjv         Liveness probe failed: Get "http://10.244.0.17:8000/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+4m47s       Warning   Unhealthy                      pod/api-65486b7845-5zxx6         Liveness probe failed: Get "http://10.244.0.18:8000/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+4m43s       Warning   Unhealthy                      pod/api-65486b7845-9snds         Liveness probe failed: Get "http://10.244.0.15:8000/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+4m37s       Warning   Unhealthy                      pod/api-65486b7845-9snds         Readiness probe failed: Get "http://10.244.0.15:8000/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+4m14s       Normal    Pulled                         pod/api-65486b7845-c4zjv         Container image "streaming-analytics-api:1.0" already present on machine and can be accessed by the pod
+4m13s       Normal    Started                        pod/api-65486b7845-c4zjv         Container started
+4m13s       Normal    Created                        pod/api-65486b7845-c4zjv         Container created
+4m11s       Warning   Unhealthy                      pod/api-65486b7845-55lbf         Liveness probe failed: Get "http://10.244.0.16:8000/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+4m5s        Warning   Unhealthy                      pod/api-65486b7845-gv895         Readiness probe failed: Get "http://10.244.0.21:8000/health": read tcp 10.244.0.1:57514->10.244.0.21:8000: read: connection reset by peer
+3m59s       Warning   Unhealthy                      pod/api-65486b7845-9snds         Readiness probe failed: Get "http://10.244.0.15:8000/health": dial tcp 10.244.0.15:8000: connect: connection refused
+3m57s       Warning   Unhealthy                      pod/api-65486b7845-5zxx6         Readiness probe failed: Get "http://10.244.0.18:8000/health": dial tcp 10.244.0.18:8000: connect: connection refused
+3m57s       Warning   Unhealthy                      pod/api-65486b7845-55lbf         Readiness probe failed: Get "http://10.244.0.16:8000/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+3m55s       Warning   Unhealthy                      pod/api-65486b7845-c4zjv         Readiness probe failed: Get "http://10.244.0.17:8000/health": dial tcp 10.244.0.17:8000: connect: connection refused
+3m51s       Warning   Unhealthy                      pod/api-65486b7845-gv895         Readiness probe failed: Get "http://10.244.0.21:8000/health": dial tcp 10.244.0.21:8000: connect: connection refused
+3m48s       Warning   Unhealthy                      pod/api-65486b7845-5nr9c         Readiness probe failed: Get "http://10.244.0.20:8000/health": dial tcp 10.244.0.20:8000: connect: connection refused
+3m44s       Warning   Unhealthy                      pod/api-65486b7845-c4zjv         Readiness probe failed: Get "http://10.244.0.17:8000/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+3m40s       Warning   Unhealthy                      pod/api-65486b7845-5zxx6         Readiness probe failed: Get "http://10.244.0.18:8000/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+3m34s       Warning   Unhealthy                      pod/api-65486b7845-gv895         Readiness probe failed: Get "http://10.244.0.21:8000/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+3m32s       Warning   Unhealthy                      pod/api-65486b7845-5nr9c         Readiness probe failed: Get "http://10.244.0.20:8000/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+3m31s       Warning   Unhealthy                      pod/api-65486b7845-gv895         Liveness probe failed: Get "http://10.244.0.21:8000/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+3m31s       Warning   Unhealthy                      pod/api-65486b7845-5nr9c         Liveness probe failed: Get "http://10.244.0.20:8000/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+3m3s        Normal    Killing                        pod/api-65486b7845-9snds         Container api failed liveness probe, will be restarted
+2m51s       Normal    Pulled                         pod/api-65486b7845-9snds         Container image "streaming-analytics-api:1.0" already present on machine and can be accessed by the pod
+2m51s       Normal    Killing                        pod/api-65486b7845-gv895         Container api failed liveness probe, will be restarted
+2m51s       Normal    Killing                        pod/api-65486b7845-5nr9c         Container api failed liveness probe, will be restarted
+2m50s       Normal    Started                        pod/api-65486b7845-9snds         Container started
+2m50s       Normal    Created                        pod/api-65486b7845-9snds         Container created
+2m47s       Normal    Killing                        pod/api-65486b7845-5zxx6         Container api failed liveness probe, will be restarted
+2m45s       Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/api      invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+2m40s       Normal    Pulled                         pod/api-65486b7845-5nr9c         Container image "streaming-analytics-api:1.0" already present on machine and can be accessed by the pod
+2m39s       Normal    Started                        pod/api-65486b7845-5nr9c         Container started
+2m39s       Normal    Created                        pod/api-65486b7845-5nr9c         Container created
+2m38s       Normal    Pulled                         pod/api-65486b7845-gv895         Container image "streaming-analytics-api:1.0" already present on machine and can be accessed by the pod
+2m38s       Normal    Created                        pod/api-65486b7845-gv895         Container created
+2m38s       Normal    Started                        pod/api-65486b7845-gv895         Container started
+2m36s       Normal    Created                        pod/api-65486b7845-5zxx6         Container created
+2m36s       Normal    Started                        pod/api-65486b7845-5zxx6         Container started
+2m36s       Normal    Pulled                         pod/api-65486b7845-5zxx6         Container image "streaming-analytics-api:1.0" already present on machine and can be accessed by the pod
+2m31s       Normal    Completed                      job/carga-hpa                    Job completed
+2m30s       Warning   FailedGetResourceMetric        horizontalpodautoscaler/api      failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+0s          Normal    SuccessfulRescale              horizontalpodautoscaler/api      New size: 5; reason: All metrics below target
+0s          Normal    ScalingReplicaSet              deployment/api                   (combined from similar events): Scaled down replica set api-65486b7845 from 6 to 5
