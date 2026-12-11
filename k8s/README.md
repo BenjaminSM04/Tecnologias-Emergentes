@@ -17,7 +17,7 @@
 
 El Deployment de la API usa `RollingUpdate` con `maxUnavailable: 0` y un `preStop` de 5 s, para que
 las actualizaciones y reinicios no corten peticiones en curso. El límite de memoria del pod es 1 GiB
-porque en la prueba de estrés (`tests/carga/`) un proceso llegó a ~740 MB, y la API carga el dataset y
+porque en la prueba de estrés (`tests/carga/`) un proceso llegó a ~725 MB, y la API carga el dataset y
 el modelo al iniciar, así que el pod solo pasa a *Ready* cuando ya puede responder predicciones.
 
 ## Pasos

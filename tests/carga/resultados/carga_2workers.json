@@ -1,0 +1,1663 @@
+{
+  "url": "http://localhost:8000",
+  "etiqueta": "2 workers",
+  "fecha": "2026-12-11T01:06:33+0000",
+  "cpu_logicas_cliente": 4,
+  "config": {
+    "duracion_s": 20.0,
+    "timeout_s": 10,
+    "mezcla": {
+      "35": "summary",
+      "15": "titles",
+      "10": "health"
+    },
+    "umbral_error_pct": 5.0,
+    "umbral_p95_ms": 2000
+  },
+  "reposo": {
+    "cpu_pct": 0.0,
+    "ram_mb": 565.8
+  },
+  "carga": [
+    {
+      "usuarios": 1,
+      "duracion_s": 20.0,
+      "peticiones": 372,
+      "exitosas": 372,
+      "errores": 0,
+      "tasa_error_pct": 0.0,
+      "rps": 18.6,
+      "lat_media_ms": 53.8,
+      "lat_p50_ms": 52.1,
+      "lat_p90_ms": 56.1,
+      "lat_p95_ms": 59.9,
+      "lat_p99_ms": 85.5,
+      "lat_max_ms": 156.1,
+      "por_endpoint": {
+        "summary": {
+          "peticiones": 131,
+          "errores": 0,
+          "p50_ms": 55.9,
+          "p95_ms": 60.0
+        },
+        "by-year": {
+          "peticiones": 58,
+          "errores": 0,
+          "p50_ms": 52.0,
+          "p95_ms": 60.1
+        },
+        "top-genres": {
+          "peticiones": 47,
+          "errores": 0,
+          "p50_ms": 52.0,
+          "p95_ms": 56.1
+        },
+        "titles": {
+          "peticiones": 64,
+          "errores": 0,
+          "p50_ms": 52.1,
+          "p95_ms": 56.1
+        },
+        "predict": {
+          "peticiones": 28,
+          "errores": 0,
+          "p50_ms": 52.0,
+          "p95_ms": 56.0
+        },
+        "health": {
+          "peticiones": 44,
+          "errores": 0,
+          "p50_ms": 44.0,
+          "p95_ms": 44.1
+        }
+      },
+      "codigos": {
+        "200": 372
+      },
+      "linea_tiempo": [
+        [
+          0,
+          19,
+          0
+        ],
+        [
+          1,
+          19,
+          0
+        ],
+        [
+          2,
+          19,
+          0
+        ],
+        [
+          3,
+          20,
+          0
+        ],
+        [
+          4,
+          16,
+          0
+        ],
+        [
+          5,
+          19,
+          0
+        ],
+        [
+          6,
+          19,
+          0
+        ],
+        [
+          7,
+          18,
+          0
+        ],
+        [
+          8,
+          19,
+          0
+        ],
+        [
+          9,
+          19,
+          0
+        ],
+        [
+          10,
+          17,
+          0
+        ],
+        [
+          11,
+          20,
+          0
+        ],
+        [
+          12,
+          19,
+          0
+        ],
+        [
+          13,
+          19,
+          0
+        ],
+        [
+          14,
+          19,
+          0
+        ],
+        [
+          15,
+          17,
+          0
+        ],
+        [
+          16,
+          19,
+          0
+        ],
+        [
+          17,
+          18,
+          0
+        ],
+        [
+          18,
+          19,
+          0
+        ],
+        [
+          19,
+          18,
+          0
+        ]
+      ],
+      "cpu_media_pct": 20.5,
+      "cpu_max_pct": 35.8,
+      "ram_media_mb": 578.9,
+      "ram_max_mb": 584.1
+    },
+    {
+      "usuarios": 10,
+      "duracion_s": 20.1,
+      "peticiones": 2494,
+      "exitosas": 2494,
+      "errores": 0,
+      "tasa_error_pct": 0.0,
+      "rps": 124.2,
+      "lat_media_ms": 80.4,
+      "lat_p50_ms": 68.0,
+      "lat_p90_ms": 127.9,
+      "lat_p95_ms": 163.8,
+      "lat_p99_ms": 208.2,
+      "lat_max_ms": 283.7,
+      "por_endpoint": {
+        "summary": {
+          "peticiones": 840,
+          "errores": 0,
+          "p50_ms": 72.0,
+          "p95_ms": 180.1
+        },
+        "by-year": {
+          "peticiones": 359,
+          "errores": 0,
+          "p50_ms": 83.8,
+          "p95_ms": 185.2
+        },
+        "top-genres": {
+          "peticiones": 397,
+          "errores": 0,
+          "p50_ms": 63.9,
+          "p95_ms": 148.8
+        },
+        "titles": {
+          "peticiones": 374,
+          "errores": 0,
+          "p50_ms": 76.1,
+          "p95_ms": 177.5
+        },
+        "predict": {
+          "peticiones": 277,
+          "errores": 0,
+          "p50_ms": 64.0,
+          "p95_ms": 112.1
+        },
+        "health": {
+          "peticiones": 247,
+          "errores": 0,
+          "p50_ms": 48.0,
+          "p95_ms": 100.3
+        }
+      },
+      "codigos": {
+        "200": 2494
+      },
+      "linea_tiempo": [
+        [
+          0,
+          116,
+          0
+        ],
+        [
+          1,
+          117,
+          0
+        ],
+        [
+          2,
+          127,
+          0
+        ],
+        [
+          3,
+          129,
+          0
+        ],
+        [
+          4,
+          127,
+          0
+        ],
+        [
+          5,
+          132,
+          0
+        ],
+        [
+          6,
+          121,
+          0
+        ],
+        [
+          7,
+          118,
+          0
+        ],
+        [
+          8,
+          133,
+          0
+        ],
+        [
+          9,
+          135,
+          0
+        ],
+        [
+          10,
+          126,
+          0
+        ],
+        [
+          11,
+          128,
+          0
+        ],
+        [
+          12,
+          126,
+          0
+        ],
+        [
+          13,
+          115,
+          0
+        ],
+        [
+          14,
+          120,
+          0
+        ],
+        [
+          15,
+          124,
+          0
+        ],
+        [
+          16,
+          122,
+          0
+        ],
+        [
+          17,
+          113,
+          0
+        ],
+        [
+          18,
+          134,
+          0
+        ],
+        [
+          19,
+          131,
+          0
+        ]
+      ],
+      "cpu_media_pct": 129.8,
+      "cpu_max_pct": 151.4,
+      "ram_media_mb": 704.7,
+      "ram_max_mb": 735.1
+    },
+    {
+      "usuarios": 25,
+      "duracion_s": 20.2,
+      "peticiones": 2673,
+      "exitosas": 2673,
+      "errores": 0,
+      "tasa_error_pct": 0.0,
+      "rps": 132.5,
+      "lat_media_ms": 188.0,
+      "lat_p50_ms": 148.3,
+      "lat_p90_ms": 384.4,
+      "lat_p95_ms": 447.4,
+      "lat_p99_ms": 612.5,
+      "lat_max_ms": 980.0,
+      "por_endpoint": {
+        "summary": {
+          "peticiones": 916,
+          "errores": 0,
+          "p50_ms": 205.6,
+          "p95_ms": 421.3
+        },
+        "by-year": {
+          "peticiones": 389,
+          "errores": 0,
+          "p50_ms": 212.3,
+          "p95_ms": 568.9
+        },
+        "top-genres": {
+          "peticiones": 422,
+          "errores": 0,
+          "p50_ms": 123.7,
+          "p95_ms": 256.0
+        },
+        "titles": {
+          "peticiones": 380,
+          "errores": 0,
+          "p50_ms": 218.1,
+          "p95_ms": 572.7
+        },
+        "predict": {
+          "peticiones": 310,
+          "errores": 0,
+          "p50_ms": 157.8,
+          "p95_ms": 371.9
+        },
+        "health": {
+          "peticiones": 256,
+          "errores": 0,
+          "p50_ms": 72.0,
+          "p95_ms": 173.9
+        }
+      },
+      "codigos": {
+        "200": 2673
+      },
+      "linea_tiempo": [
+        [
+          0,
+          140,
+          0
+        ],
+        [
+          1,
+          126,
+          0
+        ],
+        [
+          2,
+          139,
+          0
+        ],
+        [
+          3,
+          124,
+          0
+        ],
+        [
+          4,
+          144,
+          0
+        ],
+        [
+          5,
+          130,
+          0
+        ],
+        [
+          6,
+          130,
+          0
+        ],
+        [
+          7,
+          120,
+          0
+        ],
+        [
+          8,
+          134,
+          0
+        ],
+        [
+          9,
+          143,
+          0
+        ],
+        [
+          10,
+          127,
+          0
+        ],
+        [
+          11,
+          141,
+          0
+        ],
+        [
+          12,
+          133,
+          0
+        ],
+        [
+          13,
+          133,
+          0
+        ],
+        [
+          14,
+          119,
+          0
+        ],
+        [
+          15,
+          145,
+          0
+        ],
+        [
+          16,
+          131,
+          0
+        ],
+        [
+          17,
+          140,
+          0
+        ],
+        [
+          18,
+          133,
+          0
+        ],
+        [
+          19,
+          141,
+          0
+        ]
+      ],
+      "cpu_media_pct": 150.9,
+      "cpu_max_pct": 163.3,
+      "ram_media_mb": 869.7,
+      "ram_max_mb": 922.6
+    },
+    {
+      "usuarios": 50,
+      "duracion_s": 20.5,
+      "peticiones": 2842,
+      "exitosas": 2842,
+      "errores": 0,
+      "tasa_error_pct": 0.0,
+      "rps": 138.8,
+      "lat_media_ms": 357.1,
+      "lat_p50_ms": 265.1,
+      "lat_p90_ms": 791.0,
+      "lat_p95_ms": 896.8,
+      "lat_p99_ms": 1096.3,
+      "lat_max_ms": 1496.6,
+      "por_endpoint": {
+        "summary": {
+          "peticiones": 989,
+          "errores": 0,
+          "p50_ms": 370.9,
+          "p95_ms": 868.9
+        },
+        "by-year": {
+          "peticiones": 433,
+          "errores": 0,
+          "p50_ms": 276.2,
+          "p95_ms": 993.5
+        },
+        "top-genres": {
+          "peticiones": 424,
+          "errores": 0,
+          "p50_ms": 251.8,
+          "p95_ms": 619.4
+        },
+        "titles": {
+          "peticiones": 410,
+          "errores": 0,
+          "p50_ms": 423.5,
+          "p95_ms": 1079.9
+        },
+        "predict": {
+          "peticiones": 288,
+          "errores": 0,
+          "p50_ms": 403.9,
+          "p95_ms": 869.4
+        },
+        "health": {
+          "peticiones": 298,
+          "errores": 0,
+          "p50_ms": 158.0,
+          "p95_ms": 449.0
+        }
+      },
+      "codigos": {
+        "200": 2842
+      },
+      "linea_tiempo": [
+        [
+          0,
+          156,
+          0
+        ],
+        [
+          1,
+          128,
+          0
+        ],
+        [
+          2,
+          123,
+          0
+        ],
+        [
+          3,
+          135,
+          0
+        ],
+        [
+          4,
+          152,
+          0
+        ],
+        [
+          5,
+          134,
+          0
+        ],
+        [
+          6,
+          140,
+          0
+        ],
+        [
+          7,
+          140,
+          0
+        ],
+        [
+          8,
+          130,
+          0
+        ],
+        [
+          9,
+          141,
+          0
+        ],
+        [
+          10,
+          168,
+          0
+        ],
+        [
+          11,
+          146,
+          0
+        ],
+        [
+          12,
+          125,
+          0
+        ],
+        [
+          13,
+          148,
+          0
+        ],
+        [
+          14,
+          130,
+          0
+        ],
+        [
+          15,
+          160,
+          0
+        ],
+        [
+          16,
+          139,
+          0
+        ],
+        [
+          17,
+          137,
+          0
+        ],
+        [
+          18,
+          166,
+          0
+        ],
+        [
+          19,
+          144,
+          0
+        ]
+      ],
+      "cpu_media_pct": 163.2,
+      "cpu_max_pct": 175.3,
+      "ram_media_mb": 1130.9,
+      "ram_max_mb": 1233.0
+    },
+    {
+      "usuarios": 100,
+      "duracion_s": 20.5,
+      "peticiones": 3836,
+      "exitosas": 3836,
+      "errores": 0,
+      "tasa_error_pct": 0.0,
+      "rps": 186.8,
+      "lat_media_ms": 529.1,
+      "lat_p50_ms": 524.1,
+      "lat_p90_ms": 736.1,
+      "lat_p95_ms": 805.5,
+      "lat_p99_ms": 967.2,
+      "lat_max_ms": 1420.0,
+      "por_endpoint": {
+        "summary": {
+          "peticiones": 1342,
+          "errores": 0,
+          "p50_ms": 540.9,
+          "p95_ms": 806.5
+        },
+        "by-year": {
+          "peticiones": 601,
+          "errores": 0,
+          "p50_ms": 500.1,
+          "p95_ms": 764.0
+        },
+        "top-genres": {
+          "peticiones": 560,
+          "errores": 0,
+          "p50_ms": 524.6,
+          "p95_ms": 792.5
+        },
+        "titles": {
+          "peticiones": 570,
+          "errores": 0,
+          "p50_ms": 510.5,
+          "p95_ms": 766.1
+        },
+        "predict": {
+          "peticiones": 387,
+          "errores": 0,
+          "p50_ms": 671.8,
+          "p95_ms": 965.9
+        },
+        "health": {
+          "peticiones": 376,
+          "errores": 0,
+          "p50_ms": 380.4,
+          "p95_ms": 571.5
+        }
+      },
+      "codigos": {
+        "200": 3836
+      },
+      "linea_tiempo": [
+        [
+          0,
+          250,
+          0
+        ],
+        [
+          1,
+          160,
+          0
+        ],
+        [
+          2,
+          200,
+          0
+        ],
+        [
+          3,
+          209,
+          0
+        ],
+        [
+          4,
+          155,
+          0
+        ],
+        [
+          5,
+          196,
+          0
+        ],
+        [
+          6,
+          189,
+          0
+        ],
+        [
+          7,
+          200,
+          0
+        ],
+        [
+          8,
+          207,
+          0
+        ],
+        [
+          9,
+          208,
+          0
+        ],
+        [
+          10,
+          203,
+          0
+        ],
+        [
+          11,
+          130,
+          0
+        ],
+        [
+          12,
+          207,
+          0
+        ],
+        [
+          13,
+          208,
+          0
+        ],
+        [
+          14,
+          191,
+          0
+        ],
+        [
+          15,
+          180,
+          0
+        ],
+        [
+          16,
+          200,
+          0
+        ],
+        [
+          17,
+          185,
+          0
+        ],
+        [
+          18,
+          148,
+          0
+        ],
+        [
+          19,
+          210,
+          0
+        ]
+      ],
+      "cpu_media_pct": 193.7,
+      "cpu_max_pct": 203.2,
+      "ram_media_mb": 1437.6,
+      "ram_max_mb": 1528.7
+    }
+  ],
+  "estres": [
+    {
+      "usuarios": 150,
+      "duracion_s": 20.9,
+      "peticiones": 3824,
+      "exitosas": 3824,
+      "errores": 0,
+      "tasa_error_pct": 0.0,
+      "rps": 183.3,
+      "lat_media_ms": 802.1,
+      "lat_p50_ms": 784.8,
+      "lat_p90_ms": 1140.4,
+      "lat_p95_ms": 1278.4,
+      "lat_p99_ms": 1590.7,
+      "lat_max_ms": 2163.1,
+      "por_endpoint": {
+        "summary": {
+          "peticiones": 1302,
+          "errores": 0,
+          "p50_ms": 810.6,
+          "p95_ms": 1195.8
+        },
+        "by-year": {
+          "peticiones": 555,
+          "errores": 0,
+          "p50_ms": 770.9,
+          "p95_ms": 1177.9
+        },
+        "top-genres": {
+          "peticiones": 615,
+          "errores": 0,
+          "p50_ms": 759.6,
+          "p95_ms": 1145.1
+        },
+        "titles": {
+          "peticiones": 583,
+          "errores": 0,
+          "p50_ms": 770.7,
+          "p95_ms": 1131.1
+        },
+        "predict": {
+          "peticiones": 382,
+          "errores": 0,
+          "p50_ms": 1040.3,
+          "p95_ms": 1702.2
+        },
+        "health": {
+          "peticiones": 387,
+          "errores": 0,
+          "p50_ms": 625.0,
+          "p95_ms": 992.0
+        }
+      },
+      "codigos": {
+        "200": 3824
+      },
+      "linea_tiempo": [
+        [
+          0,
+          279,
+          0
+        ],
+        [
+          1,
+          175,
+          0
+        ],
+        [
+          2,
+          219,
+          0
+        ],
+        [
+          3,
+          183,
+          0
+        ],
+        [
+          4,
+          204,
+          0
+        ],
+        [
+          5,
+          192,
+          0
+        ],
+        [
+          6,
+          217,
+          0
+        ],
+        [
+          7,
+          202,
+          0
+        ],
+        [
+          8,
+          184,
+          0
+        ],
+        [
+          9,
+          171,
+          0
+        ],
+        [
+          10,
+          156,
+          0
+        ],
+        [
+          11,
+          171,
+          0
+        ],
+        [
+          12,
+          195,
+          0
+        ],
+        [
+          13,
+          176,
+          0
+        ],
+        [
+          14,
+          180,
+          0
+        ],
+        [
+          15,
+          190,
+          0
+        ],
+        [
+          16,
+          194,
+          0
+        ],
+        [
+          17,
+          153,
+          0
+        ],
+        [
+          18,
+          184,
+          0
+        ],
+        [
+          19,
+          199,
+          0
+        ]
+      ],
+      "cpu_media_pct": 193.3,
+      "cpu_max_pct": 201.2,
+      "ram_media_mb": 1462.1,
+      "ram_max_mb": 1562.6
+    },
+    {
+      "usuarios": 200,
+      "duracion_s": 21.0,
+      "peticiones": 3584,
+      "exitosas": 3584,
+      "errores": 0,
+      "tasa_error_pct": 0.0,
+      "rps": 170.9,
+      "lat_media_ms": 1146.8,
+      "lat_p50_ms": 1100.1,
+      "lat_p90_ms": 1540.1,
+      "lat_p95_ms": 1739.8,
+      "lat_p99_ms": 2102.9,
+      "lat_max_ms": 2467.8,
+      "por_endpoint": {
+        "summary": {
+          "peticiones": 1292,
+          "errores": 0,
+          "p50_ms": 1123.6,
+          "p95_ms": 1546.9
+        },
+        "by-year": {
+          "peticiones": 522,
+          "errores": 0,
+          "p50_ms": 1036.2,
+          "p95_ms": 1427.7
+        },
+        "top-genres": {
+          "peticiones": 562,
+          "errores": 0,
+          "p50_ms": 1091.9,
+          "p95_ms": 1501.0
+        },
+        "titles": {
+          "peticiones": 509,
+          "errores": 0,
+          "p50_ms": 1044.8,
+          "p95_ms": 1438.9
+        },
+        "predict": {
+          "peticiones": 342,
+          "errores": 0,
+          "p50_ms": 1727.3,
+          "p95_ms": 2207.5
+        },
+        "health": {
+          "peticiones": 357,
+          "errores": 0,
+          "p50_ms": 921.5,
+          "p95_ms": 1249.5
+        }
+      },
+      "codigos": {
+        "200": 3584
+      },
+      "linea_tiempo": [
+        [
+          0,
+          320,
+          0
+        ],
+        [
+          1,
+          176,
+          0
+        ],
+        [
+          2,
+          146,
+          0
+        ],
+        [
+          3,
+          168,
+          0
+        ],
+        [
+          4,
+          206,
+          0
+        ],
+        [
+          5,
+          151,
+          0
+        ],
+        [
+          6,
+          212,
+          0
+        ],
+        [
+          7,
+          137,
+          0
+        ],
+        [
+          8,
+          202,
+          0
+        ],
+        [
+          9,
+          148,
+          0
+        ],
+        [
+          10,
+          164,
+          0
+        ],
+        [
+          11,
+          177,
+          0
+        ],
+        [
+          12,
+          186,
+          0
+        ],
+        [
+          13,
+          150,
+          0
+        ],
+        [
+          14,
+          124,
+          0
+        ],
+        [
+          15,
+          201,
+          0
+        ],
+        [
+          16,
+          171,
+          0
+        ],
+        [
+          17,
+          184,
+          0
+        ],
+        [
+          18,
+          173,
+          0
+        ],
+        [
+          19,
+          188,
+          0
+        ]
+      ],
+      "cpu_media_pct": 192.4,
+      "cpu_max_pct": 201.2,
+      "ram_media_mb": 1454.8,
+      "ram_max_mb": 1539.6
+    },
+    {
+      "usuarios": 300,
+      "duracion_s": 21.9,
+      "peticiones": 3717,
+      "exitosas": 3717,
+      "errores": 0,
+      "tasa_error_pct": 0.0,
+      "rps": 169.7,
+      "lat_media_ms": 1681.9,
+      "lat_p50_ms": 1665.0,
+      "lat_p90_ms": 2447.3,
+      "lat_p95_ms": 2734.1,
+      "lat_p99_ms": 4072.6,
+      "lat_max_ms": 4650.0,
+      "por_endpoint": {
+        "summary": {
+          "peticiones": 1308,
+          "errores": 0,
+          "p50_ms": 1456.8,
+          "p95_ms": 2484.0
+        },
+        "by-year": {
+          "peticiones": 586,
+          "errores": 0,
+          "p50_ms": 1806.5,
+          "p95_ms": 2457.3
+        },
+        "top-genres": {
+          "peticiones": 522,
+          "errores": 0,
+          "p50_ms": 1410.4,
+          "p95_ms": 2459.9
+        },
+        "titles": {
+          "peticiones": 571,
+          "errores": 0,
+          "p50_ms": 1461.4,
+          "p95_ms": 2450.5
+        },
+        "predict": {
+          "peticiones": 370,
+          "errores": 0,
+          "p50_ms": 2487.7,
+          "p95_ms": 4159.8
+        },
+        "health": {
+          "peticiones": 360,
+          "errores": 0,
+          "p50_ms": 1534.0,
+          "p95_ms": 2224.3
+        }
+      },
+      "codigos": {
+        "200": 3717
+      },
+      "linea_tiempo": [
+        [
+          0,
+          436,
+          0
+        ],
+        [
+          1,
+          138,
+          0
+        ],
+        [
+          2,
+          208,
+          0
+        ],
+        [
+          3,
+          162,
+          0
+        ],
+        [
+          4,
+          164,
+          0
+        ],
+        [
+          5,
+          178,
+          0
+        ],
+        [
+          6,
+          141,
+          0
+        ],
+        [
+          7,
+          199,
+          0
+        ],
+        [
+          8,
+          163,
+          0
+        ],
+        [
+          9,
+          165,
+          0
+        ],
+        [
+          10,
+          192,
+          0
+        ],
+        [
+          11,
+          160,
+          0
+        ],
+        [
+          12,
+          169,
+          0
+        ],
+        [
+          13,
+          193,
+          0
+        ],
+        [
+          14,
+          177,
+          0
+        ],
+        [
+          15,
+          196,
+          0
+        ],
+        [
+          16,
+          193,
+          0
+        ],
+        [
+          17,
+          182,
+          0
+        ],
+        [
+          18,
+          159,
+          0
+        ],
+        [
+          19,
+          142,
+          0
+        ]
+      ],
+      "cpu_media_pct": 192.6,
+      "cpu_max_pct": 201.2,
+      "ram_media_mb": 1449.8,
+      "ram_max_mb": 1525.8,
+      "corte": true
+    }
+  ],
+  "pico": [
+    {
+      "usuarios": 1,
+      "duracion_s": 10.0,
+      "peticiones": 183,
+      "exitosas": 183,
+      "errores": 0,
+      "tasa_error_pct": 0.0,
+      "rps": 18.3,
+      "lat_media_ms": 54.7,
+      "lat_p50_ms": 55.8,
+      "lat_p90_ms": 56.2,
+      "lat_p95_ms": 59.8,
+      "lat_p99_ms": 108.7,
+      "lat_max_ms": 147.4,
+      "por_endpoint": {
+        "summary": {
+          "peticiones": 55,
+          "errores": 0,
+          "p50_ms": 56.0,
+          "p95_ms": 60.0
+        },
+        "by-year": {
+          "peticiones": 31,
+          "errores": 0,
+          "p50_ms": 53.0,
+          "p95_ms": 56.2
+        },
+        "top-genres": {
+          "peticiones": 37,
+          "errores": 0,
+          "p50_ms": 52.1,
+          "p95_ms": 56.9
+        },
+        "titles": {
+          "peticiones": 27,
+          "errores": 0,
+          "p50_ms": 52.3,
+          "p95_ms": 56.3
+        },
+        "predict": {
+          "peticiones": 10,
+          "errores": 0,
+          "p50_ms": 52.1,
+          "p95_ms": 56.0
+        },
+        "health": {
+          "peticiones": 23,
+          "errores": 0,
+          "p50_ms": 44.0,
+          "p95_ms": 47.5
+        }
+      },
+      "codigos": {
+        "200": 183
+      },
+      "linea_tiempo": [
+        [
+          0,
+          19,
+          0
+        ],
+        [
+          1,
+          19,
+          0
+        ],
+        [
+          2,
+          19,
+          0
+        ],
+        [
+          3,
+          18,
+          0
+        ],
+        [
+          4,
+          17,
+          0
+        ],
+        [
+          5,
+          19,
+          0
+        ],
+        [
+          6,
+          19,
+          0
+        ],
+        [
+          7,
+          18,
+          0
+        ],
+        [
+          8,
+          19,
+          0
+        ],
+        [
+          9,
+          16,
+          0
+        ]
+      ],
+      "cpu_media_pct": 25.6,
+      "cpu_max_pct": 93.5,
+      "ram_media_mb": 1450.5,
+      "ram_max_mb": 1465.8,
+      "momento": "antes"
+    },
+    {
+      "usuarios": 100,
+      "duracion_s": 10.4,
+      "peticiones": 1935,
+      "exitosas": 1935,
+      "errores": 0,
+      "tasa_error_pct": 0.0,
+      "rps": 185.8,
+      "lat_media_ms": 529.1,
+      "lat_p50_ms": 520.3,
+      "lat_p90_ms": 732.7,
+      "lat_p95_ms": 804.9,
+      "lat_p99_ms": 956.3,
+      "lat_max_ms": 1161.1,
+      "por_endpoint": {
+        "summary": {
+          "peticiones": 654,
+          "errores": 0,
+          "p50_ms": 527.7,
+          "p95_ms": 788.2
+        },
+        "by-year": {
+          "peticiones": 291,
+          "errores": 0,
+          "p50_ms": 532.6,
+          "p95_ms": 780.8
+        },
+        "top-genres": {
+          "peticiones": 296,
+          "errores": 0,
+          "p50_ms": 527.8,
+          "p95_ms": 743.3
+        },
+        "titles": {
+          "peticiones": 301,
+          "errores": 0,
+          "p50_ms": 492.2,
+          "p95_ms": 749.5
+        },
+        "predict": {
+          "peticiones": 199,
+          "errores": 0,
+          "p50_ms": 688.6,
+          "p95_ms": 941.1
+        },
+        "health": {
+          "peticiones": 194,
+          "errores": 0,
+          "p50_ms": 371.2,
+          "p95_ms": 569.2
+        }
+      },
+      "codigos": {
+        "200": 1935
+      },
+      "linea_tiempo": [
+        [
+          0,
+          224,
+          0
+        ],
+        [
+          1,
+          192,
+          0
+        ],
+        [
+          2,
+          187,
+          0
+        ],
+        [
+          3,
+          173,
+          0
+        ],
+        [
+          4,
+          200,
+          0
+        ],
+        [
+          5,
+          207,
+          0
+        ],
+        [
+          6,
+          155,
+          0
+        ],
+        [
+          7,
+          212,
+          0
+        ],
+        [
+          8,
+          204,
+          0
+        ],
+        [
+          9,
+          181,
+          0
+        ]
+      ],
+      "cpu_media_pct": 190.1,
+      "cpu_max_pct": 201.2,
+      "ram_media_mb": 1408.6,
+      "ram_max_mb": 1530.6,
+      "momento": "pico"
+    },
+    {
+      "usuarios": 1,
+      "duracion_s": 10.0,
+      "peticiones": 185,
+      "exitosas": 185,
+      "errores": 0,
+      "tasa_error_pct": 0.0,
+      "rps": 18.5,
+      "lat_media_ms": 54.0,
+      "lat_p50_ms": 52.1,
+      "lat_p90_ms": 56.1,
+      "lat_p95_ms": 56.3,
+      "lat_p99_ms": 74.3,
+      "lat_max_ms": 151.9,
+      "por_endpoint": {
+        "summary": {
+          "peticiones": 54,
+          "errores": 0,
+          "p50_ms": 56.0,
+          "p95_ms": 59.8
+        },
+        "by-year": {
+          "peticiones": 26,
+          "errores": 0,
+          "p50_ms": 52.0,
+          "p95_ms": 56.1
+        },
+        "top-genres": {
+          "peticiones": 36,
+          "errores": 0,
+          "p50_ms": 52.0,
+          "p95_ms": 55.9
+        },
+        "titles": {
+          "peticiones": 35,
+          "errores": 0,
+          "p50_ms": 52.0,
+          "p95_ms": 56.3
+        },
+        "predict": {
+          "peticiones": 21,
+          "errores": 0,
+          "p50_ms": 51.9,
+          "p95_ms": 55.9
+        },
+        "health": {
+          "peticiones": 13,
+          "errores": 0,
+          "p50_ms": 44.0,
+          "p95_ms": 47.9
+        }
+      },
+      "codigos": {
+        "200": 185
+      },
+      "linea_tiempo": [
+        [
+          0,
+          20,
+          0
+        ],
+        [
+          1,
+          19,
+          0
+        ],
+        [
+          2,
+          18,
+          0
+        ],
+        [
+          3,
+          17,
+          0
+        ],
+        [
+          4,
+          20,
+          0
+        ],
+        [
+          5,
+          18,
+          0
+        ],
+        [
+          6,
+          19,
+          0
+        ],
+        [
+          7,
+          19,
+          0
+        ],
+        [
+          8,
+          17,
+          0
+        ],
+        [
+          9,
+          18,
+          0
+        ]
+      ],
+      "cpu_media_pct": 24.2,
+      "cpu_max_pct": 69.6,
+      "ram_media_mb": 1387.1,
+      "ram_max_mb": 1396.4,
+      "momento": "despues"
+    }
+  ]
+}

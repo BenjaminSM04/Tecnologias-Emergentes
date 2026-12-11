@@ -38,3 +38,31 @@ para que el generador de carga no le quite CPU a la API.
 
 `resultados/` contiene los JSON de cada corrida (métricas por nivel, por endpoint y línea de
 tiempo por segundo) y los gráficos. El análisis está en la sección 4.1.3 del informe.
+
+Equipo Linux de 4 CPU: servidor en las CPU 0–1 y cliente en las 2–3 (`taskset`), 20 s por nivel.
+
+| Config. | Usuarios | Pet./s | p50 (ms) | p95 (ms) | Error % | CPU % | RAM (MB) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 proceso | 1 | 111,3 | 9 | 11 | 0,00 | 92 | 299 |
+| 1 proceso | 10 | 82,6 | 99 | 290 | 0,00 | 114 | 433 |
+| 1 proceso | 25 | 81,5 | 254 | 677 | 0,00 | 116 | 600 |
+| 1 proceso | 50 | 80,3 | 559 | 1176 | 0,00 | 117 | 724 |
+| 1 proceso | 100 | 74,9 | 1256 | 1940 | 0,00 | 117 | 723 |
+| 1 proceso | 150 | 74,9 | 1856 | 2952 | 0,00 | 117 | 695 |
+| 2 procesos | 1 | 18,6 | 52 | 60 | 0,00 | 20 | 584 |
+| 2 procesos | 10 | 124,2 | 68 | 164 | 0,00 | 130 | 735 |
+| 2 procesos | 25 | 132,5 | 148 | 447 | 0,00 | 151 | 923 |
+| 2 procesos | 50 | 138,8 | 265 | 897 | 0,00 | 163 | 1233 |
+| 2 procesos | 100 | 186,8 | 524 | 806 | 0,00 | 194 | 1529 |
+| 2 procesos | 150 | 183,3 | 785 | 1278 | 0,00 | 193 | 1563 |
+| 2 procesos | 200 | 170,9 | 1100 | 1740 | 0,00 | 192 | 1540 |
+| 2 procesos | 300 | 169,7 | 1665 | 2734 | 0,00 | 193 | 1526 |
+
+- Con 1 usuario: p50 de 8,7 ms. RNF2 (p95 < 1 s) se cumple hasta 25 usuarios con 1 proceso y
+  hasta 100 con 2 procesos. No hubo errores en ninguna fase: al saturarse, la API encola.
+- Un proceso satura con ~80 pet./s (≈1 núcleo, por el GIL); 2 procesos llegan a ~187 pet./s.
+- Con 2 procesos y 1 usuario la latencia sube a ~52 ms por la interacción entre Nagle y el ACK
+  retardado en el socket compartido de Uvicorn (con ACK inmediato en el cliente baja a 7,6 ms).
+  En Kubernetes se escala con réplicas de un proceso.
+- Defecto encontrado: peticiones de predicción simultáneas a un proceso recién iniciado causaban
+  un bloqueo al importar scikit-learn. Se corrigió cargando dataset y modelo al iniciar la API.

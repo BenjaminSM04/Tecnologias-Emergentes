@@ -54,6 +54,6 @@ spec:
               memory: 256Mi
             limits:
               cpu: 500m
-              # En la prueba de estrés el proceso llegó a ~740 MB con 150 usuarios:
+              # En la prueba de estrés el proceso llegó a ~725 MB con 50 usuarios:
               # 1Gi deja margen para que el pod no sea eliminado por falta de memoria (OOMKilled).
               memory: 1Gi

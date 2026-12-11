@@ -62,7 +62,7 @@ los gráficos `benchmark_tiempo.png`, `benchmark_memoria.png` y
 | 1.557.400 | 22,00 | 39,95 | 2.809 | 5.433 |
 
 - Spark con 1.557.400 registros: 79,4 s (1 núcleo), 55,0 s (2) y 38,3 s (4).
-- 3.114.800 registros (1,15 GB de CSV): Pandas necesita 6,1 GB; con 4 GB falla
+- 3.114.800 registros (1,15 GB de CSV): Pandas necesita 6,0 GB; con 4 GB falla
   por falta de memoria, mientras Spark con 1 GB de driver termina en 100 s.
 
 Pandas es más rápido en un solo equipo con el volumen actual; Spark escala con
